@@ -1,0 +1,379 @@
+{
+ "stop": [
+  {
+   "name": "Traditional loop",
+   "rows": [
+    {
+     "mode": "stop right after the command",
+     "unwanted": 0,
+     "ack": 8.544000024812703e-06,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop when the 1st of 3 clicks lands",
+     "unwanted": 2,
+     "ack": 7.296000035239558e-06,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop right after the command",
+     "unwanted": 0,
+     "ack": 5.982000004678412e-06,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop when the 1st of 3 clicks lands",
+     "unwanted": 2,
+     "ack": 6.5159999849129235e-06,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop right after the command",
+     "unwanted": 0,
+     "ack": 6.605999999464984e-06,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop when the 1st of 3 clicks lands",
+     "unwanted": 2,
+     "ack": 5.850999968970427e-06,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop right after the command",
+     "unwanted": 0,
+     "ack": 4.746000001887296e-06,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop when the 1st of 3 clicks lands",
+     "unwanted": 2,
+     "ack": 4.601999989972683e-06,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop right after the command",
+     "unwanted": 0,
+     "ack": 6.919999975707469e-06,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop when the 1st of 3 clicks lands",
+     "unwanted": 2,
+     "ack": 6.015999986175302e-06,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop right after the command",
+     "unwanted": 0,
+     "ack": 1.066900000523674e-05,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop when the 1st of 3 clicks lands",
+     "unwanted": 2,
+     "ack": 5.1750000125139195e-06,
+     "tokens_after": 0
+    }
+   ],
+   "agent": {
+    "frames": 2267,
+    "stops": 12,
+    "inferences": 12,
+    "discarded_after_stop": 6
+   }
+  },
+  {
+   "name": "SkyDrive pipeline",
+   "rows": [
+    {
+     "mode": "stop right after the command",
+     "unwanted": 0,
+     "ack": 1.3287999991007382e-05,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop when the 1st of 3 clicks lands",
+     "unwanted": 0,
+     "ack": 0.0011427779999735321,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop right after the command",
+     "unwanted": 0,
+     "ack": 6.1210000126266095e-06,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop when the 1st of 3 clicks lands",
+     "unwanted": 0,
+     "ack": 0.0011352309999779209,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop right after the command",
+     "unwanted": 0,
+     "ack": 7.02199997704156e-06,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop when the 1st of 3 clicks lands",
+     "unwanted": 0,
+     "ack": 0.001132175999998708,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop right after the command",
+     "unwanted": 0,
+     "ack": 7.544000027337461e-06,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop when the 1st of 3 clicks lands",
+     "unwanted": 0,
+     "ack": 0.0011361339999780284,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop right after the command",
+     "unwanted": 0,
+     "ack": 7.992999996986327e-06,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop when the 1st of 3 clicks lands",
+     "unwanted": 0,
+     "ack": 0.001135588000011012,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop right after the command",
+     "unwanted": 0,
+     "ack": 8.478999973249302e-06,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop when the 1st of 3 clicks lands",
+     "unwanted": 0,
+     "ack": 0.001136484999960885,
+     "tokens_after": 0
+    }
+   ],
+   "agent": {
+    "frames": 1742,
+    "inferences": 24,
+    "ground_same": 12,
+    "clicks": 12,
+    "stops": 12,
+    "dropped_stale_epoch": 12,
+    "cancelled_inferences": 12
+   }
+  }
+ ],
+ "confirm": {
+  "name": "Pipeline with confirm_targets=('red',)",
+  "rows": [
+   {
+    "case": "yes no wait",
+    "asked": 0.8005543949998923,
+    "clicked": false,
+    "after_answer": null,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "yes",
+    "asked": 0.8004668719999017,
+    "clicked": true,
+    "after_answer": 0.25099382399997694,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "no",
+    "asked": 0.8007662299999083,
+    "clicked": false,
+    "after_answer": null,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "no",
+    "asked": 0.8011632779998763,
+    "clicked": false,
+    "after_answer": null,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "yes",
+    "asked": 0.8002519019998999,
+    "clicked": true,
+    "after_answer": 0.25113609799996084,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "(silence)",
+    "asked": 0.800243645999899,
+    "clicked": false,
+    "after_answer": null,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "safe target",
+    "asked": null,
+    "clicked": true,
+    "after_answer": null,
+    "safe_latency": 0.3015671429999429,
+    "wrong": 0
+   },
+   {
+    "case": "(silence)",
+    "asked": 0.8007403179998391,
+    "clicked": false,
+    "after_answer": null,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "yes",
+    "asked": 0.8003345679999256,
+    "clicked": true,
+    "after_answer": 0.25068201800002043,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "yes no wait",
+    "asked": 0.8010017059998518,
+    "clicked": false,
+    "after_answer": null,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "no",
+    "asked": 0.800439188999917,
+    "clicked": false,
+    "after_answer": null,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "safe target",
+    "asked": null,
+    "clicked": true,
+    "after_answer": null,
+    "safe_latency": 0.2849595439998893,
+    "wrong": 0
+   },
+   {
+    "case": "yes",
+    "asked": 0.8003191639998022,
+    "clicked": true,
+    "after_answer": 0.25136836399997264,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "yes no wait",
+    "asked": 0.8010136249998823,
+    "clicked": false,
+    "after_answer": null,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "safe target",
+    "asked": null,
+    "clicked": true,
+    "after_answer": null,
+    "safe_latency": 0.2860067109997999,
+    "wrong": 0
+   },
+   {
+    "case": "safe target",
+    "asked": null,
+    "clicked": true,
+    "after_answer": null,
+    "safe_latency": 0.33010223399992356,
+    "wrong": 0
+   },
+   {
+    "case": "yes",
+    "asked": 0.8011506879998933,
+    "clicked": true,
+    "after_answer": 0.25136450100001184,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "(silence)",
+    "asked": 0.8003896149998582,
+    "clicked": false,
+    "after_answer": null,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "no",
+    "asked": 0.8011314839998249,
+    "clicked": false,
+    "after_answer": null,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "no",
+    "asked": 0.8003345159999071,
+    "clicked": false,
+    "after_answer": null,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "no",
+    "asked": 0.8004095519999055,
+    "clicked": false,
+    "after_answer": null,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "(silence)",
+    "asked": 0.802173244999949,
+    "clicked": false,
+    "after_answer": null,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "yes",
+    "asked": 0.8021283249998987,
+    "clicked": true,
+    "after_answer": 0.2511906119999594,
+    "safe_latency": null,
+    "wrong": 0
+   },
+   {
+    "case": "yes no wait",
+    "asked": 0.8009673669998847,
+    "clicked": false,
+    "after_answer": null,
+    "safe_latency": null,
+    "wrong": 0
+   }
+  ],
+  "agent": {
+   "frames": 3844,
+   "inferences": 24,
+   "confirm_requested": 20,
+   "confirm_denied": 14,
+   "ground_same": 10,
+   "clicks": 10,
+   "confirm_timeout": 4
+  }
+ }
+}

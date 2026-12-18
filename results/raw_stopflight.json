@@ -1,0 +1,124 @@
+{
+ "stop_inflight": [
+  {
+   "name": "Traditional loop",
+   "rows": [
+    {
+     "mode": "stop while a model call is running",
+     "unwanted": 0,
+     "ack": 0.5536843160000444,
+     "tokens_after": 26
+    },
+    {
+     "mode": "stop while a model call is running",
+     "unwanted": 0,
+     "ack": 0.7469142309998915,
+     "tokens_after": 26
+    },
+    {
+     "mode": "stop while a model call is running",
+     "unwanted": 0,
+     "ack": 0.7015421900000547,
+     "tokens_after": 26
+    },
+    {
+     "mode": "stop while a model call is running",
+     "unwanted": 0,
+     "ack": 0.7870607400000154,
+     "tokens_after": 26
+    },
+    {
+     "mode": "stop while a model call is running",
+     "unwanted": 0,
+     "ack": 0.24155934999998863,
+     "tokens_after": 23
+    },
+    {
+     "mode": "stop while a model call is running",
+     "unwanted": 0,
+     "ack": 1.6927054260002024,
+     "tokens_after": 87
+    },
+    {
+     "mode": "stop while a model call is running",
+     "unwanted": 0,
+     "ack": 0.761379713999986,
+     "tokens_after": 26
+    },
+    {
+     "mode": "stop while a model call is running",
+     "unwanted": 0,
+     "ack": 0.5682915060001505,
+     "tokens_after": 26
+    }
+   ],
+   "agent": {
+    "frames": 944,
+    "inferences": 16,
+    "stops": 8,
+    "discarded_after_stop": 8
+   }
+  },
+  {
+   "name": "SkyDrive pipeline",
+   "rows": [
+    {
+     "mode": "stop while a model call is running",
+     "unwanted": 0,
+     "ack": 0.0011931300000469491,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop while a model call is running",
+     "unwanted": 0,
+     "ack": 0.001135385999987193,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop while a model call is running",
+     "unwanted": 0,
+     "ack": 0.0014318169999114616,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop while a model call is running",
+     "unwanted": 0,
+     "ack": 0.00123879699981444,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop while a model call is running",
+     "unwanted": 0,
+     "ack": 0.0011613199999374046,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop while a model call is running",
+     "unwanted": 0,
+     "ack": 0.001182501999892338,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop while a model call is running",
+     "unwanted": 0,
+     "ack": 0.0020368230000258336,
+     "tokens_after": 0
+    },
+    {
+     "mode": "stop while a model call is running",
+     "unwanted": 0,
+     "ack": 0.0011728619999757939,
+     "tokens_after": 0
+    }
+   ],
+   "agent": {
+    "frames": 766,
+    "change_triggers": 16,
+    "inferences": 23,
+    "stops": 8,
+    "cancelled_inferences": 8,
+    "dropped_target_lost": 7
+   }
+  }
+ ]
+}

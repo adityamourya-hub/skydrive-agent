@@ -1,0 +1,125 @@
+{
+ "overlay": [
+  {
+   "name": "No status overlay at all (reference)",
+   "react": [
+    0.40231182100001206,
+    0.3935624739999639,
+    0.42685960199992223,
+    0.37039211800015437,
+    0.38376022500006,
+    0.39927408099993045
+   ],
+   "idle_calls_per_min": 2.9999309958872216,
+   "idle_usd_per_hour": 0.08539003586693386,
+   "busy_calls_per_min": 44.97089184108234,
+   "busy_usd_per_hour": 1.3012450202104016,
+   "model": {
+    "requests": 13,
+    "cancelled": 0,
+    "in_tokens": 11835,
+    "cached_tokens": 18000,
+    "out_tokens": 106
+   },
+   "agent": {
+    "frames": 1075,
+    "change_triggers": 13,
+    "inferences": 13,
+    "heartbeats": 1,
+    "ground_same": 6,
+    "clicks": 6
+   }
+  },
+  {
+   "name": "Overlay on screen, captured naively",
+   "react": [
+    1.3114904749998004,
+    0.8237852199999907,
+    2.122836575000065,
+    0.9783159610001348,
+    2.2830018940001082,
+    0.5338602199999514
+   ],
+   "idle_calls_per_min": 29.999230222752544,
+   "idle_usd_per_hour": 0.8550500595009821,
+   "busy_calls_per_min": 88.33910938158319,
+   "busy_usd_per_hour": 2.5413394986893847,
+   "model": {
+    "requests": 43,
+    "cancelled": 0,
+    "in_tokens": 35685,
+    "cached_tokens": 63000,
+    "out_tokens": 267
+   },
+   "agent": {
+    "frames": 1246,
+    "change_triggers": 43,
+    "inferences": 43,
+    "watch_deferred": 25,
+    "ground_same": 6,
+    "clicks": 6,
+    "dropped_target_lost": 5
+   }
+  },
+  {
+   "name": "Overlay masked out of the change gate",
+   "react": [
+    0.3999089300000378,
+    0.39144050300001254,
+    0.42371104500011825,
+    0.36914069199997357,
+    0.3830738090000523,
+    0.39925689999995484
+   ],
+   "idle_calls_per_min": 2.9998243166387843,
+   "idle_usd_per_hour": 0.08538699934880634,
+   "busy_calls_per_min": 49.17352125257475,
+   "busy_usd_per_hour": 1.4193445174343176,
+   "model": {
+    "requests": 14,
+    "cancelled": 0,
+    "in_tokens": 12630,
+    "cached_tokens": 19500,
+    "out_tokens": 106
+   },
+   "agent": {
+    "frames": 1074,
+    "change_triggers": 13,
+    "inferences": 14,
+    "heartbeats": 1,
+    "ground_same": 6,
+    "clicks": 6
+   }
+  },
+  {
+   "name": "Overlay excluded from capture by the OS",
+   "react": [
+    0.39756086700003834,
+    0.3916277540001829,
+    0.4233580519999123,
+    0.37020790700012185,
+    0.3861916339999425,
+    0.39877796099995066
+   ],
+   "idle_calls_per_min": 2.999679508092007,
+   "idle_usd_per_hour": 0.08538287751833087,
+   "busy_calls_per_min": 49.06822560184944,
+   "busy_usd_per_hour": 1.4163052637717823,
+   "model": {
+    "requests": 14,
+    "cancelled": 0,
+    "in_tokens": 12630,
+    "cached_tokens": 19500,
+    "out_tokens": 106
+   },
+   "agent": {
+    "frames": 1075,
+    "change_triggers": 13,
+    "inferences": 14,
+    "heartbeats": 1,
+    "ground_same": 6,
+    "clicks": 6
+   }
+  }
+ ]
+}
