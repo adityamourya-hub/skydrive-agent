@@ -1,0 +1,1471 @@
+{
+ "waterfall": [
+  {
+   "name": "0  Sequential loop (baseline)",
+   "rows": [
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.60653204599987,
+     "done": 2.60653204599987,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.5320213209998883,
+     "done": 2.5320213209998883,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.73368587199991,
+     "done": 2.73368587199991,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.600879457999895,
+     "done": 2.600879457999895,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.5303933679998636,
+     "done": 2.5303933679998636,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.350434569999834,
+     "done": 2.350434569999834,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 2.3840573809998205,
+     "done": 2.3840573809998205,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 2.5288063689998808,
+     "done": 2.5288063689998808,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.5002081019999878,
+     "done": 2.5002081019999878,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.4720952619999252,
+     "done": 2.4720952619999252,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "orange"
+     ],
+     "first": 2.607180045999826,
+     "done": 2.607180045999826,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.5277066389998026,
+     "done": 2.5277066389998026,
+     "wrong": 0
+    }
+   ],
+   "model": {
+    "requests": 12,
+    "cancelled": 0,
+    "in_tokens": 27540,
+    "cached_tokens": 0,
+    "out_tokens": 958
+   },
+   "cost": 0.012548799999999999,
+   "agent": {
+    "frames": 1491,
+    "inferences": 12
+   },
+   "frames_dropped": null
+  },
+  {
+   "name": "1  + concurrent loops, latest-frame slot",
+   "rows": [
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.5775783979999005,
+     "done": 2.5775783979999005,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.4975174449998576,
+     "done": 2.4975174449998576,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.70700301699992,
+     "done": 2.70700301699992,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.571501272999967,
+     "done": 2.571501272999967,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.496285731999933,
+     "done": 2.496285731999933,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.311395143999789,
+     "done": 2.311395143999789,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 2.352504799999906,
+     "done": 2.352504799999906,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 2.501722877999782,
+     "done": 2.501722877999782,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.4748723839998092,
+     "done": 2.4748723839998092,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.4437010709998503,
+     "done": 2.4437010709998503,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "orange"
+     ],
+     "first": 2.5770777279998356,
+     "done": 2.5770777279998356,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.49687155599986,
+     "done": 2.49687155599986,
+     "wrong": 0
+    }
+   ],
+   "model": {
+    "requests": 12,
+    "cancelled": 0,
+    "in_tokens": 27540,
+    "cached_tokens": 0,
+    "out_tokens": 958
+   },
+   "cost": 0.012548799999999999,
+   "agent": {
+    "frames": 1480,
+    "inferences": 12,
+    "clicks": 12
+   },
+   "frames_dropped": 1467
+  },
+  {
+   "name": "2  + persistent pre-warmed connection",
+   "rows": [
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.4229806919998964,
+     "done": 2.4229806919998964,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.4746075329999258,
+     "done": 2.4746075329999258,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.416536545999975,
+     "done": 2.416536545999975,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.3728590469999062,
+     "done": 2.3728590469999062,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.3166926139998623,
+     "done": 2.3166926139998623,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.345439024999905,
+     "done": 2.345439024999905,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 2.3537148729998307,
+     "done": 2.3537148729998307,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 2.2545495769999206,
+     "done": 2.2545495769999206,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.2133428799998,
+     "done": 2.2133428799998,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.397902651999857,
+     "done": 2.397902651999857,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "orange"
+     ],
+     "first": 2.295897147999881,
+     "done": 2.295897147999881,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.3522983869999052,
+     "done": 2.3522983869999052,
+     "wrong": 0
+    }
+   ],
+   "model": {
+    "requests": 12,
+    "cancelled": 0,
+    "in_tokens": 27540,
+    "cached_tokens": 0,
+    "out_tokens": 958
+   },
+   "cost": 0.012548799999999999,
+   "agent": {
+    "frames": 1430,
+    "inferences": 12,
+    "clicks": 12
+   },
+   "frames_dropped": 1417
+  },
+  {
+   "name": "3  + prompt caching (static prefix)",
+   "rows": [
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.41924959999983,
+     "done": 2.41924959999983,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.195506749999822,
+     "done": 2.195506749999822,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.17403565099994,
+     "done": 2.17403565099994,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.1401907149999033,
+     "done": 2.1401907149999033,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.089118241999813,
+     "done": 2.089118241999813,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.0981013989999155,
+     "done": 2.0981013989999155,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 2.160974655999894,
+     "done": 2.160974655999894,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 2.110205373999861,
+     "done": 2.110205373999861,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.0560197369999287,
+     "done": 2.0560197369999287,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.153455916999974,
+     "done": 2.153455916999974,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "orange"
+     ],
+     "first": 2.0688765629998898,
+     "done": 2.0688765629998898,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 2.1273453609998114,
+     "done": 2.1273453609998114,
+     "wrong": 0
+    }
+   ],
+   "model": {
+    "requests": 12,
+    "cancelled": 0,
+    "in_tokens": 11040,
+    "cached_tokens": 16500,
+    "out_tokens": 958
+   },
+   "cost": 0.0075988,
+   "agent": {
+    "frames": 1358,
+    "inferences": 12,
+    "clicks": 12
+   },
+   "frames_dropped": 1345
+  },
+  {
+   "name": "4  + frames pre-streamed to session",
+   "rows": [
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.0703291569999465,
+     "done": 2.0703291569999465,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 1.9029604779999545,
+     "done": 1.9029604779999545,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 1.900065252999866,
+     "done": 1.900065252999866,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 1.898811553999849,
+     "done": 1.898811553999849,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 1.931879120999838,
+     "done": 1.931879120999838,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 1.895532674999913,
+     "done": 1.895532674999913,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 1.860614736999878,
+     "done": 1.860614736999878,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 1.8665897039998072,
+     "done": 1.8665897039998072,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 1.9448798869999564,
+     "done": 1.9448798869999564,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 1.8735868019998634,
+     "done": 1.8735868019998634,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "orange"
+     ],
+     "first": 1.920991043999834,
+     "done": 1.920991043999834,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 1.8693727239998452,
+     "done": 1.8693727239998452,
+     "wrong": 0
+    }
+   ],
+   "model": {
+    "requests": 12,
+    "cancelled": 0,
+    "in_tokens": 11040,
+    "cached_tokens": 16500,
+    "out_tokens": 958
+   },
+   "cost": 0.0075988,
+   "agent": {
+    "frames": 1272,
+    "inferences": 12,
+    "clicks": 12
+   },
+   "frames_dropped": 1259
+  },
+  {
+   "name": "5  + minimal reasoning (actions only)",
+   "rows": [
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 1.353597076999904,
+     "done": 1.353597076999904,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 1.2150998369999115,
+     "done": 1.2150998369999115,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 1.194423741999799,
+     "done": 1.194423741999799,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 1.1824950309999167,
+     "done": 1.1824950309999167,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 1.1440616399999044,
+     "done": 1.1440616399999044,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 1.1589401909998287,
+     "done": 1.1589401909998287,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 1.1664325089999465,
+     "done": 1.1664325089999465,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 1.1910194339999407,
+     "done": 1.1910194339999407,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 1.1751635089999581,
+     "done": 1.1751635089999581,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 1.202600883999935,
+     "done": 1.202600883999935,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "orange"
+     ],
+     "first": 1.1939322599998832,
+     "done": 1.1939322599998832,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 1.1845612319998509,
+     "done": 1.1845612319998509,
+     "wrong": 0
+    }
+   ],
+   "model": {
+    "requests": 12,
+    "cancelled": 0,
+    "in_tokens": 11040,
+    "cached_tokens": 16500,
+    "out_tokens": 148
+   },
+   "cost": 0.0063028,
+   "agent": {
+    "frames": 1014,
+    "inferences": 12,
+    "clicks": 12
+   },
+   "frames_dropped": 1001
+  },
+  {
+   "name": "6  + execute commands as they stream",
+   "rows": [
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 1.3534150499998532,
+     "done": 1.3534150499998532,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 1.2029676759998438,
+     "done": 1.2029676759998438,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 1.1918445159999465,
+     "done": 1.1918445159999465,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 1.1819830029999139,
+     "done": 1.1819830029999139,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 1.1457787389998657,
+     "done": 1.1457787389998657,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 1.1598215419999178,
+     "done": 1.1598215419999178,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 1.166907187999982,
+     "done": 1.166907187999982,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 1.190044857999851,
+     "done": 1.190044857999851,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 1.1653493960000105,
+     "done": 1.1653493960000105,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 1.1913690189999215,
+     "done": 1.1913690189999215,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "orange"
+     ],
+     "first": 1.182580838999911,
+     "done": 1.182580838999911,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 1.1858520060000046,
+     "done": 1.1858520060000046,
+     "wrong": 0
+    }
+   ],
+   "model": {
+    "requests": 12,
+    "cancelled": 0,
+    "in_tokens": 11040,
+    "cached_tokens": 16500,
+    "out_tokens": 148
+   },
+   "cost": 0.0063028,
+   "agent": {
+    "frames": 1013,
+    "inferences": 12,
+    "clicks": 12
+   },
+   "frames_dropped": 1000
+  },
+  {
+   "name": "7  + speculative inference on STT partials",
+   "rows": [
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 0.48374533199989855,
+     "done": 0.48374533199989855,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 0.3404536470000039,
+     "done": 0.3404536470000039,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 0.32654913799979113,
+     "done": 0.32654913799979113,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 0.31502103799994075,
+     "done": 0.31502103799994075,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 0.27520167199986645,
+     "done": 0.27520167199986645,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 0.2937307419999797,
+     "done": 0.2937307419999797,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 0.2980939759997909,
+     "done": 0.2980939759997909,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 0.32325701699983256,
+     "done": 0.32325701699983256,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 0.2980358779998369,
+     "done": 0.2980358779998369,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 0.3225712109997403,
+     "done": 0.3225712109997403,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "orange"
+     ],
+     "first": 0.31320753199975115,
+     "done": 0.31320753199975115,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 0.3188188319998062,
+     "done": 0.3188188319998062,
+     "wrong": 0
+    }
+   ],
+   "model": {
+    "requests": 12,
+    "cancelled": 0,
+    "in_tokens": 11040,
+    "cached_tokens": 16500,
+    "out_tokens": 148
+   },
+   "cost": 0.0063028,
+   "agent": {
+    "frames": 871,
+    "inferences": 12,
+    "clicks": 12
+   },
+   "frames_dropped": 858
+  },
+  {
+   "name": "8  + late-bound coordinates (full pipeline)",
+   "rows": [
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 0.48642804499991144,
+     "done": 0.48642804499991144,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 0.3410464299997784,
+     "done": 0.3410464299997784,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 0.327557324000054,
+     "done": 0.327557324000054,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 0.3152857589998348,
+     "done": 0.3152857589998348,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 0.27556691399990996,
+     "done": 0.27556691399990996,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 0.29309291899994605,
+     "done": 0.29309291899994605,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 0.2986432810000679,
+     "done": 0.2986432810000679,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 0.3252209239999502,
+     "done": 0.3252209239999502,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 0.2984789199997522,
+     "done": 0.2984789199997522,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 0.32187505899992175,
+     "done": 0.32187505899992175,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "orange"
+     ],
+     "first": 0.3132185730000856,
+     "done": 0.3132185730000856,
+     "wrong": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 0.3192465509998783,
+     "done": 0.3192465509998783,
+     "wrong": 0
+    }
+   ],
+   "model": {
+    "requests": 12,
+    "cancelled": 0,
+    "in_tokens": 11040,
+    "cached_tokens": 16500,
+    "out_tokens": 148
+   },
+   "cost": 0.0063028,
+   "agent": {
+    "frames": 871,
+    "inferences": 12,
+    "ground_same": 12,
+    "clicks": 12
+   },
+   "frames_dropped": 846
+  }
+ ]
+}

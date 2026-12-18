@@ -1,0 +1,8 @@
+numpy
+opencv-python-headless
+matplotlib
+pillow
+aiortc
+pytest
+# only for live.py / skydrive/real_io.py (real screen + real model):
+# mss pyautogui openai httpx[http2]

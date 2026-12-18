@@ -1,0 +1,190 @@
+{
+ "watch": [
+  {
+   "name": "Sequential polling loop",
+   "react": [
+    2.104984571999978,
+    2.3764272740000365,
+    2.800777892000042,
+    2.014575108000031,
+    2.8536668570000074,
+    2.012770752999984,
+    2.541443279999953,
+    1.8505138940000165
+   ],
+   "idle_calls_per_min": 53.99890820417487,
+   "idle_usd_per_hour": 3.103857243575971,
+   "busy_calls_per_min": 41.436944407352584,
+   "busy_usd_per_hour": 2.4810784833346426,
+   "model": {
+    "requests": 43,
+    "cancelled": 0,
+    "in_tokens": 98685,
+    "cached_tokens": 0,
+    "out_tokens": 1667
+   },
+   "agent": {
+    "frames": 1673,
+    "inferences": 43
+   }
+  },
+  {
+   "name": "Pipeline, no change gate (polls)",
+   "react": [
+    0.5586063039999658,
+    0.6545318880000082,
+    0.6741509089999909,
+    0.6325622029999636,
+    0.4745074809999892,
+    0.5013712109999915,
+    0.694013214999984,
+    0.5420776799999771
+   ],
+   "idle_calls_per_min": 203.98956767772387,
+   "idle_usd_per_hour": 5.806935024922763,
+   "busy_calls_per_min": 189.57888064245998,
+   "busy_usd_per_hour": 5.43284815478945,
+   "model": {
+    "requests": 137,
+    "cancelled": 0,
+    "in_tokens": 110415,
+    "cached_tokens": 204000,
+    "out_tokens": 679
+   },
+   "agent": {
+    "frames": 1261,
+    "inferences": 137,
+    "ground_same": 8,
+    "clicks": 8,
+    "dropped_target_lost": 7
+   }
+  },
+  {
+   "name": "Pipeline (full, change-gated)",
+   "react": [
+    0.3964107360000071,
+    0.3893898389999322,
+    0.42346904999999424,
+    0.37274618399999326,
+    0.38323820200002956,
+    0.3987672880000446,
+    0.40515521100007845,
+    0.4068583729999773
+   ],
+   "idle_calls_per_min": 2.999877599894137,
+   "idle_usd_per_hour": 0.0853885160033867,
+   "busy_calls_per_min": 46.5087646784029,
+   "busy_usd_per_hour": 1.3452567165698681,
+   "model": {
+    "requests": 17,
+    "cancelled": 0,
+    "in_tokens": 15015,
+    "cached_tokens": 24000,
+    "out_tokens": 140
+   },
+   "agent": {
+    "frames": 1215,
+    "change_triggers": 16,
+    "inferences": 17,
+    "heartbeats": 1,
+    "ground_same": 8,
+    "clicks": 8
+   }
+  }
+ ],
+ "watch_moving": [
+  {
+   "name": "Sequential polling loop",
+   "react": [
+    2.0999749530000145,
+    1.8536832419999882,
+    2.9637895239999352,
+    2.4238214479998987,
+    2.8716744370000242,
+    2.029580033000002,
+    2.5484271809999655,
+    1.8563056479999887
+   ],
+   "idle_calls_per_min": 53.99970203504437,
+   "idle_usd_per_hour": 3.10390287297435,
+   "busy_calls_per_min": 41.38563030399706,
+   "busy_usd_per_hour": 2.478006000082128,
+   "model": {
+    "requests": 43,
+    "cancelled": 0,
+    "in_tokens": 98685,
+    "cached_tokens": 0,
+    "out_tokens": 1667
+   },
+   "agent": {
+    "frames": 1674,
+    "inferences": 43
+   }
+  },
+  {
+   "name": "Pipeline, change gate without backoff",
+   "react": [
+    0.5552034759999742,
+    0.6388380669999378,
+    0.6998532329999989,
+    0.6253120889999764,
+    0.4588033469999573,
+    0.4842360450001024,
+    0.6748844769999778,
+    0.5160641029999624
+   ],
+   "idle_calls_per_min": 203.99735803021568,
+   "idle_usd_per_hour": 5.80658079897206,
+   "busy_calls_per_min": 189.8292198887429,
+   "busy_usd_per_hour": 5.440298355589674,
+   "model": {
+    "requests": 137,
+    "cancelled": 0,
+    "in_tokens": 110415,
+    "cached_tokens": 204000,
+    "out_tokens": 679
+   },
+   "agent": {
+    "frames": 1260,
+    "change_triggers": 137,
+    "inferences": 137,
+    "ground_same": 8,
+    "clicks": 8,
+    "dropped_target_lost": 7
+   }
+  },
+  {
+   "name": "Pipeline (full, adaptive backoff)",
+   "react": [
+    1.3138144740000826,
+    0.8258555480000496,
+    2.1252585600000202,
+    0.980957389000082,
+    2.2854151799999727,
+    0.5369476519999807,
+    1.0269951459999902,
+    2.2539569660000325
+   ],
+   "idle_calls_per_min": 29.998540400017724,
+   "idle_usd_per_hour": 0.8550303978974652,
+   "busy_calls_per_min": 89.35100987437954,
+   "busy_usd_per_hour": 2.570693932873612,
+   "model": {
+    "requests": 54,
+    "cancelled": 0,
+    "in_tokens": 44430,
+    "cached_tokens": 79500,
+    "out_tokens": 347
+   },
+   "agent": {
+    "frames": 1460,
+    "change_triggers": 54,
+    "inferences": 54,
+    "watch_deferred": 30,
+    "ground_same": 8,
+    "clicks": 8,
+    "dropped_target_lost": 7
+   }
+  }
+ ]
+}
