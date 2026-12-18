@@ -3,610 +3,762 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SkyDrive Agent · live race: traditional loop vs concurrent pipeline</title>
-<meta name="claude:search" content="Interactive side-by-side race between two simulated computer-use agents with the same model: a sequential screenshot loop and a concurrent pipeline. Type commands, toggle a moving UI, spawn alerts and adjust model latency sliders to compare click latency, accuracy and model-call cost. Includes benchmark findings tables.">
-<meta name="description" content="Give the same instruction to two computer-use agents with the same model. One waits its turn, the other runs observe, listen, infer and execute concurrently.">
+<title>SkyDrive: speak, it clicks</title>
+<meta name="claude:search" content="Live side-by-side race between two simulated computer-use agents driving an ops console with the same model: a sequential screenshot loop and a concurrent observe, listen, infer and execute pipeline. Type or speak commands, stop the agent, confirm destructive actions, move the UI, spawn alerts and watch four-loop traces, latency and model-call cost. Dark technical dashboard with benchmark findings.">
+<meta name="description" content="A computer-use agent that sees, listens and acts concurrently. Same model as the textbook loop, about 8x faster. Try it live.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7f9;--ink:#191c21;--mute:#6b7280;--card:#fff;--line:#e3e6eb;--green:#1f9d57;--red:#d23c32;--amber:#c88a14;--blue:#2b6cb0}
-*{box-sizing:border-box}
-body{margin:0;font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{padding:28px 20px 8px;max-width:1380px;margin:0 auto}
-h1{margin:0 0 4px;font-size:26px;letter-spacing:-.01em}
-.sub{color:var(--mute);max-width:900px}
-main{max-width:1380px;margin:0 auto;padding:12px 20px 60px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px}
-.controls input[type=text]{flex:1 1 320px;min-width:220px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px}
-button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer}
-button:hover{border-color:#b9c0cc}
-button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
-button.mic.on{background:var(--red);color:#fff;border-color:var(--red)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.chips button{font-size:13px;padding:5px 9px;border-radius:999px;color:#334}
-.opts{display:flex;flex-wrap:wrap;gap:16px;color:#333;font-size:14px;margin-bottom:12px}
-.opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
-.panel h2{margin:0;font-size:17px}
-.panel .tag{color:var(--mute);font-size:13px;margin-bottom:8px}
-canvas{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block;background:#ccc}
-.status{height:26px;margin-top:8px;font-weight:600}
-.ok{color:var(--green)}.bad{color:var(--red)}.wait{color:var(--amber)}.idle{color:var(--mute);font-weight:500}
-.log{margin:6px 0 0;padding:0;list-style:none;font-size:13px;max-height:128px;overflow:auto;font-variant-numeric:tabular-nums}
-.log li{padding:2px 0;border-top:1px dashed var(--line)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.stat{background:var(--bg);border-radius:8px;padding:6px 8px}
-.stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
-.stat span{font-size:11.5px;color:var(--mute)}
-.loops{display:flex;gap:6px;margin:8px 0 0;font-size:12px}
-.loops i{flex:1;text-align:center;padding:3px 0;border-radius:6px;background:var(--bg);font-style:normal;color:var(--mute);transition:background .15s,color .15s}
-.loops i.hot{background:#dbeafe;color:#1e40af}
-.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 22px;margin:14px 0 4px;font-size:13px}
-.sliders label{display:flex;flex-direction:column;gap:2px;color:#333}
-.speech{margin:6px 0;min-height:24px;color:#333}
-.speech em{color:var(--mute)}
-section.doc{margin-top:34px}
-section.doc h2{font-size:20px;margin:0 0 10px}
-table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
-th{background:#fafbfc;font-weight:600}
-td.n,th.n{text-align:right}
-.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
-.four .card h3{margin:0 0 4px;font-size:15px}
-.four .card p{margin:0;color:#333;font-size:14px}
-.note{color:var(--mute);font-size:13px;margin-top:8px}
-footer{margin-top:30px;color:var(--mute);font-size:13px}
-a{color:var(--blue)}
-code{background:#eef0f3;padding:1px 5px;border-radius:4px;font-size:13px}
+:root{color-scheme:dark;--bg:#101216;--panel:#171a20;--raise:#1e222a;--line:#2a2f39;--ink:#f1eee7;--mute:#9aa1ad;--acc:#ff6b3d;--ok:#3ecf8e;--bad:#ff5a52;--amb:#f5b041;--info:#7aa2ff;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--acc)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+code{font-family:var(--mono);font-size:.9em;background:var(--raise);padding:1px 5px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>SkyDrive Agent: live race</h1>
-  <div class="sub">Same simulated model, same screen, same instruction, two architectures. <b>Left:</b> the textbook loop (screenshot → wait for model → act). <b>Right:</b> four concurrent loops (observe · listen · infer · execute). Type or speak a command and watch who clicks first.</div>
-</header>
-<main>
-  <div class="card">
-    <div class="controls">
-      <input id="cmd" type="text" placeholder='Try: click the red button no the green one   (press Enter)' autocomplete="off">
-      <button class="primary" id="go">Say it</button>
-      <button class="mic" id="mic" title="Uses your browser's speech recognition (Chrome / Edge)">🎙 Use microphone</button>
-      <button id="script">▶ Run the scripted demo</button>
-      <button id="alert">Spawn alert</button>
-    </div>
-    <div class="chips" id="chips"></div>
-    <div class="opts">
-      <label><input type="checkbox" id="moving"> UI moves while the model thinks</label>
-      <label><input type="checkbox" id="standing" checked> Standing order: "dismiss any alert"</label>
-      <label><input type="checkbox" id="autoalert"> Random alerts every few seconds</label>
-    </div>
-    <div class="speech" id="speech"><em>Nothing said yet. Words stream in one at a time like real speech-to-text, so the pipeline can start thinking before you finish. Clicking happens only after a 250 ms pause (500 ms with the microphone).</em></div>
 
-    <div class="grid">
-      <div class="panel" id="pA"></div>
-      <div class="panel" id="pB"></div>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px "Inter Tight",sans-serif;letter-spacing:-.01em;text-decoration:none}
+.top nav{display:flex;gap:18px;font-size:14px}
+.top nav a{text-decoration:none;color:var(--mute)}.top nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;padding:18px 0 22px}
+.hero h1{font:800 clamp(40px,6.2vw,78px)/1 "Inter Tight",sans-serif;letter-spacing:-.035em;margin:0}
+.hero h1 b{color:var(--acc)}
+.hero p{color:var(--mute);font-size:17px;max-width:56ch;margin:14px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font:600 26px/1.1 var(--mono);letter-spacing:-.02em}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi.good b{color:var(--ok)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="#ff6b3d" stroke-width="2"/><path d="M10 7l10 7-4.6 1.2 2.7 5-2 1-2.7-5L10 20z" fill="#f1eee7"/></svg>
+      SkyDrive
+    </a>
+    <nav><a href="#findings">Findings</a><a href="#how">How it works</a><a href="https://github.com/adityamourya-hub/skydrive-agent">GitHub</a></nav>
+  </header>
+  <section class="hero">
+    <div>
+      <h1>Speak.<br>It clicks<b>.</b></h1>
+      <p>A computer-use agent that watches, listens, thinks and acts <i>at the same time</i>. Below, it races the textbook screenshot → model → act loop. Same model, same screen, same words from you.</p>
     </div>
+    <div class="kpis">
+      <div class="kpi good"><b>317 ms</b><span>voice → correct click</span></div>
+      <div class="kpi"><b>2,530 ms</b><span>textbook loop, same model</span></div>
+      <div class="kpi good"><b>3/min</b><span>model calls while idle (vs 54)</span></div>
+    </div>
+  </section>
+</div>
 
-    <div class="sliders">
-      <label>Network round trip: <b id="vRtt"></b><input type="range" id="rtt" min="10" max="250" step="5" value="50"></label>
-      <label>Screenshot upload (traditional only): <b id="vUp"></b><input type="range" id="up" min="20" max="800" step="10" value="240"></label>
-      <label>Model decode speed: <b id="vTps"></b><input type="range" id="tps" min="30" max="300" step="10" value="100"></label>
-      <label>Model prefill speed: <b id="vPre"></b><input type="range" id="pre" min="1000" max="20000" step="500" value="6000"></label>
+<style>
+.dock{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0}
+.bar{display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 14px}
+.state{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;white-space:nowrap;min-width:150px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute);transition:background .15s}
+.dot.listen{background:var(--info)}.dot.think{background:var(--amb)}.dot.act{background:var(--ok)}.dot.stop{background:var(--bad)}.dot.ask{background:var(--acc)}
+.bar input{flex:1;background:var(--raise);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:16px;outline:none}
+.bar input:focus{border-color:var(--acc)}
+.btn{border:1px solid var(--line);background:var(--raise);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{border-color:#4a5160}
+.btn.go{background:var(--ink);color:#111;border-color:var(--ink)}
+.btn.stop{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.mic.on{background:var(--info);border-color:var(--info);color:#111}
+.row2{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 11px;font-size:13px;color:#d6d3cc;cursor:pointer;min-height:34px}
+.chip:hover{border-color:var(--acc);color:var(--ink)}
+.toggles{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#c9c6bf;margin-left:auto}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.toggles input{accent-color:var(--acc);width:16px;height:16px}
+.said{margin-top:8px;font-size:14px;color:var(--mute);min-height:22px}
+.said b{color:var(--ink);font-weight:500}
+@media(max-width:700px){.state{min-width:0}.state span{display:none}.bar{flex-wrap:wrap;border-radius:16px}.bar input{flex-basis:100%;order:-1}}
+</style>
+<div class="dock">
+  <div class="wrap">
+    <div class="bar">
+      <div class="state"><i class="dot" id="dot"></i><span id="stateTxt">Idle</span></div>
+      <input id="cmd" type="text" placeholder="Tell it what to do: open the logs for me · restart, no wait, scale up the service" autocomplete="off" aria-label="Command">
+      <button class="btn mic" id="mic" title="Your browser's speech recognition (Chrome / Edge)">Mic</button>
+      <button class="btn go" id="go">Run</button>
+      <button class="btn stop" id="stop" title="Emergency stop (Esc)">Stop</button>
     </div>
-    <div class="note">Both agents always get the identical model. Change its speed above and see how much of the gap is the model and how much is architecture. Reset with the page reload.</div>
+    <div class="row2">
+      <div class="chips" id="chips"><button class="chip" id="script" style="border-color:var(--acc);color:var(--ink)">▶ 20-second tour</button></div>
+      <div class="toggles">
+        <label><input type="checkbox" id="moving"> UI moves while it thinks</label>
+        <label><input type="checkbox" id="standing" checked> Standing order: dismiss alerts</label>
+        <label><input type="checkbox" id="autoalert"> Random alerts</label>
+        <label><input type="checkbox" id="confirmOn" checked> Ask before Rollback</label>
+        <label><input type="checkbox" id="hudOn" checked> Agent overlay</label>
+        <label><input type="checkbox" id="hudHidden" checked> Hide overlay from capture</label>
+      </div>
+    </div>
+    <div class="said" id="said">Words stream in one at a time, like real speech-to-text. The pipeline starts thinking before you finish, and it clicks only after a 250 ms pause.</div>
+  </div>
+</div>
+
+<style>
+.banner{margin:16px 0 0;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:15px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:50px}
+.banner b{font-family:var(--mono)}
+.banner .x{color:var(--acc);font:600 22px var(--mono)}
+.race{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:980px){.race{grid-template-columns:1fr}}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.ph h2{margin:0;font:800 19px "Inter Tight",sans-serif}
+.ph small{display:block;color:var(--mute);font-size:13px}
+.lat{text-align:right;font:600 28px/1 var(--mono);letter-spacing:-.02em;color:var(--mute);white-space:nowrap}
+.lat small{display:block;font:12px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.lat.ok{color:var(--ok)}.lat.bad{color:var(--bad)}.lat.wait{color:var(--amb)}
+.screen{position:relative}
+.screen canvas{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.ask{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#0d0f13ee;border:1px solid var(--acc);border-radius:12px;padding:8px 10px 8px 14px;display:none;gap:10px;align-items:center;font-size:14px;white-space:nowrap}
+.ask.show{display:flex}
+.ask .btn{min-height:36px;padding:6px 14px}
+.trace{width:100%;height:auto;display:block;margin-top:10px;border-radius:8px;background:#13161b;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.stat{background:var(--raise);border-radius:8px;padding:7px 8px}
+.stat b{display:block;font:600 16px var(--mono)}
+.stat span{font-size:11.5px;color:var(--mute);line-height:1.25;display:block}
+@media(max-width:600px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.log{list-style:none;margin:8px 0 0;padding:0;font:12.5px/1.5 var(--mono);color:#c9c6bf;max-height:96px;overflow:auto}
+.log li{padding:2px 0;border-top:1px dashed var(--line)}
+.log .ok{color:var(--ok)}.log .bad{color:var(--bad)}.log .amb{color:var(--amb)}
+</style>
+<main class="wrap">
+  <div class="banner" id="banner">Give both agents an instruction above, or press "20-second tour".</div>
+  <div class="race">
+    <section class="pane" id="pA"></section>
+    <section class="pane" id="pB"></section>
   </div>
 
-  <section class="doc">
-    <h2>The four hard parts, and how each is handled</h2>
-    <div class="four">
-      <div class="card"><h3>1 · 30 FPS screen, 2 FPS model</h3><p>Frames go into a single slot that keeps only the newest one. The model never queues frames, so it always sees the current screen. Watch <b>frames dropped</b> on the right: about 95% are thrown away on purpose.</p></div>
-      <div class="card"><h3>2 · UI moves during generation</h3><p>Every click carries the frame the model looked at. Right before clicking, the executor re-finds the target in the <i>newest</i> frame and clicks where it is now. If it's covered or gone, the click is dropped and the model looks again. Tick "UI moves" to see the traditional loop miss.</p></div>
-      <div class="card"><h3>3 · Changing your mind mid-sentence</h3><p>Each change of meaning bumps an epoch that cancels the in-flight model call and voids queued actions. The model thinks on partial speech, but clicks only after a 250 ms pause. Try <code>click red no green</code>.</p></div>
-      <div class="card"><h3>4 · Awareness without burning credits</h3><p>No model calls while the screen is static and nobody is talking. A standing order wakes the model only on meaningful pixel change, with an adaptive backoff for screens that always animate. Compare <b>model calls</b> and <b>$</b> after leaving it idle.</p></div>
+<style>
+.knobs{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.knobs h3{grid-column:1/-1;margin:0;font:600 15px Inter,sans-serif}
+.knobs label{font-size:13px;color:#c9c6bf;display:flex;flex-direction:column;gap:4px}
+.knobs b{font-family:var(--mono);color:var(--ink)}
+.knobs input{accent-color:var(--acc);height:28px}
+.knobs p{grid-column:1/-1;margin:0;font-size:13px;color:var(--mute)}
+</style>
+  <div class="knobs">
+    <h3>The model and network, identical for both agents</h3>
+    <label>Network round trip <b id="vRtt"></b><input type="range" id="rtt" min="10" max="250" step="5" value="50"></label>
+    <label>Screenshot upload (textbook loop) <b id="vUp"></b><input type="range" id="up" min="20" max="800" step="10" value="240"></label>
+    <label>Decode speed <b id="vTps"></b><input type="range" id="tps" min="30" max="300" step="10" value="100"></label>
+    <label>Prefill speed <b id="vPre"></b><input type="range" id="pre" min="1000" max="20000" step="500" value="6000"></label>
+    <p>Make the model faster or slower and watch the gap. Most of it is architecture, not model.</p>
+  </div>
+
+<style>
+.sec{margin-top:56px}
+.sec h2{font:800 clamp(26px,3.4vw,38px)/1.08 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.sec>p{color:var(--mute);max-width:72ch;margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0 0 6px;font:600 16px Inter,sans-serif}
+.card p{margin:0;color:#c9c6bf;font-size:14.5px}
+.card .num{font:600 22px var(--mono);color:var(--ok);display:block;margin-bottom:6px}
+.bars{display:grid;gap:8px;margin-top:8px}
+.brow{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.btrack{background:var(--raise);border-radius:6px;height:26px}
+.bfill{height:100%;border-radius:6px;background:var(--acc);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font:600 12.5px var(--mono);color:#111;min-width:max-content}
+.bfill.base{background:#5b6270;color:var(--ink)}
+@media(max-width:600px){.brow{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;font-family:var(--mono)}
+td b{color:var(--ok)}
+.scroll{overflow-x:auto}
+.note{color:var(--mute);font-size:13.5px;margin-top:10px}
+footer{margin:60px 0 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+</style>
+  <section class="sec" id="how">
+    <h2>Four hard problems, four answers</h2>
+    <p>The brief warned not to underestimate these. Each one is a mechanism you can watch working in the race above.</p>
+    <div class="cards">
+      <div class="card"><span class="num">~95% dropped</span><h3>30 FPS screen, 2 FPS model</h3><p>Frames land in a single slot that keeps only the newest. Nothing queues, so the model always sees the screen as it is now. In the trace, dim ticks are frames thrown away on purpose. Orange ticks are the ones the model actually looked at.</p></div>
+      <div class="card"><span class="num">1/12 → 9/12</span><h3>The UI moves mid-generation</h3><p>Each click carries the frame the model saw. Just before clicking, the executor re-finds the target in the newest frame. Gone or covered? Drop it and look again. Tick "UI moves" to watch the textbook loop click empty space.</p></div>
+      <div class="card"><span class="num">0 wrong clicks</span><h3>You change your mind mid-sentence</h3><p>Every change of meaning gets a new epoch. That cancels the model call in flight (red bars in the trace) and voids queued actions. It thinks on partial speech but acts only after you pause. Try "restart, no wait, scale up the service".</p></div>
+      <div class="card"><span class="num">3 vs 54 calls/min</span><h3>Aware without burning credits</h3><p>A static screen and silence cost nothing. A standing order wakes the model only on real change, with an adaptive backoff for screens that never stop animating.</p></div>
     </div>
   </section>
 
-  <section class="doc">
-    <h2>Findings (Python benchmark, same model for every row)</h2>
-    <table>
-      <tr><th>Scenario</th><th class="n">Traditional</th><th class="n">SkyDrive pipeline</th></tr>
-      <tr><td>Voice command → correct click (p50, 12 trials)</td><td class="n">2,530 ms</td><td class="n"><b>317 ms</b> (p95 406)</td></tr>
-      <tr><td>"click red… no, green" (mid-sentence correction)</td><td class="n">2,558 ms</td><td class="n"><b>301 ms</b>, 0 wrong clicks</td></tr>
-      <tr><td>"click A then B then C": time to last click</td><td class="n">3,829 ms</td><td class="n"><b>791 ms</b> (first click 539 ms)</td></tr>
-      <tr><td>Target moving during generation</td><td class="n">0 / 12 hits</td><td class="n"><b>9 / 12</b> hits</td></tr>
-      <tr><td>Alert pops up → dismissed</td><td class="n">2,241 ms</td><td class="n"><b>398 ms</b></td></tr>
-      <tr><td>Idle awareness cost</td><td class="n">54 calls/min · $3.10/h</td><td class="n"><b>3 calls/min · $0.09/h</b></td></tr>
-      <tr><td>Same pipeline over real WebRTC (VP8 + data channels)</td><td class="n">–</td><td class="n">317 ms; transport adds ~5 ms</td></tr>
-    </table>
-    <table style="margin-top:14px">
-      <tr><th>What saved the time (cumulative, one optimisation at a time)</th><th class="n">p50</th><th class="n">saved</th></tr>
-      <tr><td>Traditional loop</td><td class="n">2,530 ms</td><td class="n"></td></tr>
-      <tr><td>+ concurrent loops</td><td class="n">2,497 ms</td><td class="n">33 ms</td></tr>
-      <tr><td>+ warm connection, prompt caching, frames pre-streamed</td><td class="n">1,899 ms</td><td class="n">598 ms</td></tr>
-      <tr><td>+ model outputs actions only (no "thinking out loud")</td><td class="n">1,188 ms</td><td class="n"><b>711 ms</b></td></tr>
-      <tr><td>+ start inference on partial speech</td><td class="n">317 ms</td><td class="n"><b>867 ms</b></td></tr>
-    </table>
-    <div class="note">Concurrency alone buys almost nothing. It enables the big wins: not waiting for the end of the sentence, and not making the model narrate. The remaining ~300 ms is mostly a deliberate 250 ms safety pause before acting. Full write-up, ablations and the bugs I hit: <a href="https://github.com/adityamourya-hub/skydrive-agent/blob/main/FINDINGS.md">FINDINGS.md</a>.</div>
-  </section>
-
-  <section class="doc">
-    <h2>What's real in this page</h2>
-    <div class="card" style="font-size:14px">
-      This page is a faithful JavaScript port of the Python agents in the repo. The <b>concurrency, back-pressure, cancellation, epochs, commit gate, re-grounding and cost accounting are real code running on your clock</b>. The <b>screen, speech timing and model are simulated</b> (model latency from the sliders above; perception reads the frame it was handed, so its coordinates go stale exactly like a real model's). Re-grounding here follows the element's identity; the Python version does it with real pixel template matching. Microphone mode uses your browser's own streaming speech recognition (Chrome/Edge), so its partial and final timings are the browser's, not simulated. The Python benchmarks also include a real WebRTC transport. Nothing here calls a real model or touches your real screen; <code>live.py</code> in the repo does that.
+  <section class="sec">
+    <h2>Built to be stopped</h2>
+    <p>An agent that clicks fast needs brakes that work just as fast. All three are in the Python agent and on this page.</p>
+    <div class="cards">
+      <div class="card"><span class="num">idle in 1 ms</span><h3>Stop means stop</h3><p>Stop (or Esc, or saying "stop") cancels the model call in flight, empties the action queue and refuses to act until you give a new command. The textbook loop is blocked on its request and can't abort it, so it pays for an answer it will throw away.</p></div>
+      <div class="card"><span class="num">0 / 10 slipped through</span><h3>Destructive actions need a yes</h3><p>Rollback is marked destructive, so both agents ask before clicking it. "No" cancels at once. "Yes" counts only after you pause, so "yes… no wait" stays safe. Silence times out as a no.</p></div>
+      <div class="card"><span class="num">30 → 3 calls/min</span><h3>It doesn't watch its own overlay</h3><p>The agent's live status overlay sits on your screen but is hidden from capture, like the macOS and Windows window-exclusion APIs. Untick "Hide overlay from capture" and watch the call count: it starts reacting to its own spinner.</p></div>
     </div>
   </section>
-  <footer>Built by <a href="https://github.com/adityamourya-hub">adityamourya-hub</a> · <a href="https://github.com/adityamourya-hub/skydrive-agent">source &amp; benchmarks</a></footer>
+
+  <section class="sec" id="findings">
+    <h2>Where the 2.2 seconds went</h2>
+    <p>Python benchmark, same simulated model for every row, one optimisation switched on at a time (median of 12 trials).</p>
+    <div class="bars" id="wf"></div>
+    <p class="note">Concurrency on its own buys almost nothing. What it enables does: not waiting for the end of your sentence (−867 ms), and not making the model narrate its reasoning (−711 ms). Warm connections, prompt caching and pre-streamed frames add up to ~600 ms.</p>
+    <div class="scroll" style="margin-top:22px"><table>
+      <tr><th>Scenario</th><th class="n">Textbook loop</th><th class="n">SkyDrive</th></tr>
+      <tr><td>Voice command → correct click</td><td class="n">2,530 ms</td><td class="n"><b>317 ms</b></td></tr>
+      <tr><td>"click red… no, the green one"</td><td class="n">2,558 ms</td><td class="n"><b>301 ms</b> · 0 wrong</td></tr>
+      <tr><td>Three steps: time to last click</td><td class="n">3,829 ms</td><td class="n"><b>791 ms</b></td></tr>
+      <tr><td>Target moving during generation</td><td class="n">0 / 12 hits</td><td class="n"><b>9 / 12</b></td></tr>
+      <tr><td>Alert appears → dismissed</td><td class="n">2,241 ms</td><td class="n"><b>398 ms</b></td></tr>
+      <tr><td>Idle awareness</td><td class="n">54 calls/min · $3.10/h</td><td class="n"><b>3 calls/min · $0.09/h</b></td></tr>
+      <tr><td>Whole pipeline over real WebRTC</td><td class="n">–</td><td class="n">317 ms · +5 ms transport</td></tr>
+      <tr><td>Stop pressed while the model is mid-call</td><td class="n">busy 724 ms more · 266 tokens wasted</td><td class="n"><b>idle in 1 ms</b> · 0 tokens</td></tr>
+      <tr><td>Stop as the first of three clicks lands</td><td class="n">2 more clicks fire anyway</td><td class="n"><b>0 more clicks</b></td></tr>
+      <tr><td>Destructive action, you say "no" or "yes… no wait"</td><td class="n">–</td><td class="n"><b>0 / 10 clicked</b> · "yes" → 251 ms</td></tr>
+      <tr><td>Own overlay captured vs hidden from capture</td><td class="n">30 calls/min · 1,145 ms</td><td class="n"><b>3 calls/min · 395 ms</b></td></tr>
+    </table></div>
+    <p class="note">Full numbers, the bugs I hit and what's still unsolved: <a href="https://github.com/adityamourya-hub/skydrive-agent/blob/main/FINDINGS.md">FINDINGS.md</a>.</p>
+  </section>
+
+  <section class="sec">
+    <h2>What's real on this page</h2>
+    <p>This page is a JavaScript port of the Python agents. Concurrency, back-pressure, cancellation, epochs, the commit gate, re-grounding, stop, confirmation and cost accounting are real code running on your clock. The ops console, speech timing and model are simulated, with model latency taken from the sliders. The simulated model sees only the frame it was handed, so its coordinates go stale like a real model's. Microphone mode uses your browser's own streaming speech recognition. The repo also has real WebRTC transport, pixel template-matching for re-grounding, and <code>live.py</code> for a real screen and a real model.</p>
+  </section>
+  <footer>Built by <a href="https://github.com/adityamourya-hub">Aditya Mourya</a> · <a href="https://github.com/adityamourya-hub/skydrive-agent">source and benchmarks</a></footer>
 </main>
 
 <script>
+{
 "use strict";
-/* ====================================================================== config */
-const W = 640, H = 360, BW = 96, BH = 40, PW = 220, PH = 110, OKW = 70, OKH = 30;
-const COLORS = ["red","blue","green","yellow","purple","orange"];
-const HEX = {red:"#e0483e",blue:"#3b82f6",green:"#22a45d",yellow:"#e8b923",purple:"#8b5cf6",orange:"#f08a24"};
-const CORR = new Set(["no","wait","actually","instead","sorry"]);
-const TOK = {system:1500,image:765,intent:30};
-const PRICE = {inp:0.40,cached:0.10,out:1.60};          // USD / 1M tokens
-const SPEECH = {wordDur:220,sttLag:150,vadGap:250,endpoint:700,finalProc:100};
-const P = {rtt:50,connSetup:130,upload:240,capture:30,server:40,prefill:6000,cachedX:10,tps:100,jitter:0.12};
+/* ================================================================== constants */
+const W = 640, H = 360, BW = 104, BH = 40, PW = 230, PH = 112, OKW = 74, OKH = 30;
+const MAIN = {x0: 132, y0: 74, x1: 630, y1: 300};
+const TARGETS = ["deploy", "rollback", "restart", "logs", "scale", "backup"];
+const LABEL = {deploy: "Deploy", rollback: "Rollback", restart: "Restart", logs: "Logs", scale: "Scale up", backup: "Backup"};
+const DOTC = {deploy: "#ff6b3d", rollback: "#ff5a52", restart: "#f5b041", logs: "#9aa1ad", scale: "#7aa2ff", backup: "#3ecf8e"};
+const CORR = new Set(["no", "wait", "actually", "instead", "sorry"]);
+const YES = new Set(["yes", "yeah", "yep", "confirm", "sure", "ok", "okay", "go"]);
+const NO = new Set(["no", "nope", "cancel", "dont", "don", "abort"]);
+const STOPW = new Set(["stop", "halt", "freeze"]);
+const HUD = {x: 446, y: 32, w: 180, h: 22};
+const TOK = {system: 1500, image: 765, intent: 30};
+const PRICE = {inp: .40, cached: .10, out: 1.60};
+const SPEECH = {wordDur: 220, sttLag: 150, vadGap: 250, endpoint: 700, finalProc: 100};
+const P = {rtt: 50, connSetup: 130, upload: 240, capture: 30, server: 40, prefill: 6000, cachedX: 10, tps: 100, jitter: .12};
 const now = () => performance.now();
 const sleep = ms => new Promise(r => setTimeout(r, Math.max(0, ms)));
 const jit = (x, s = P.jitter) => x * Math.exp((Math.random() * 2 - 1) * s * 1.2);
-
-/* ====================================================================== helpers */
-function parseIntent(text){
-  const w = (text.toLowerCase().match(/[a-z]+/g) || []);
-  let last = -1; w.forEach((x,i) => { if (CORR.has(x)) last = i; });
-  return w.slice(last + 1).filter(x => COLORS.includes(x));
+const words = t => (t.toLowerCase().replace(/'/g, "").match(/[a-z]+/g) || []);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+function parseIntent(text) {
+  const w = words(text); let last = -1;
+  w.forEach((x, i) => { if (CORR.has(x)) last = i; });
+  return w.slice(last + 1).filter(x => TARGETS.includes(x));
 }
-function mulberry(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const settings = {confirm: true, hud: true, hudHidden: true};
 
-/* ====================================================================== desktop */
+/* ================================================================== the app being driven */
 class Desktop {
-  constructor(seed){
-    this.seed = seed; this.rng = mulberry(seed); this.moving = false;
-    this.els = {}; this.popup = null; this.clicks = []; this.subs = []; this.version = 0;
-    this.last = now(); this.nextScroll = 0; this.flash = []; this.popupLog = [];
-    this.reshuffle();
+  constructor(seed) { this.rng = rng(seed); this.moving = false; this.els = {}; this.popup = null; this.popLog = [];
+    this.clicks = []; this.subs = []; this.version = 0; this.last = now(); this.nextScroll = 0; this.fx = [];
+    this.cursor = {x: 380, y: 200, fx: 380, fy: 200, t: 0}; this.hudText = ""; this.reshuffle(); }
+  r(a, b) { return a + (b - a) * this.rng(); }
+  reshuffle() {
+    const cells = []; for (let c = 0; c < 4; c++) for (let r = 0; r < 3; r++) cells.push([c, r]);
+    for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(this.rng() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]]; }
+    TARGETS.forEach((id, i) => { const [c, r] = cells[i];
+      const e = {id, x: MAIN.x0 + 8 + c * 122 + this.r(0, 10), y: MAIN.y0 + 12 + r * 72 + this.r(0, 14)};
+      e.sx = (this.rng() < .5 ? -1 : 1) * this.r(80, 150); e.sy = (this.rng() < .5 ? -1 : 1) * this.r(40, 80); this.els[id] = e; });
+    this.applyMotion(); this.nextScroll = now() + this.r(500, 1000);
   }
-  r(a,b){ return a + (b - a) * this.rng(); }
-  reshuffle(){
-    const cells = []; for (let cx = 0; cx < 4; cx++) for (let cy = 0; cy < 3; cy++) cells.push([cx,cy]);
-    for (let i = cells.length - 1; i > 0; i--){ const j = Math.floor(this.rng() * (i + 1)); [cells[i],cells[j]] = [cells[j],cells[i]]; }
-    COLORS.forEach((c,i) => {
-      const [cx,cy] = cells[i];
-      const e = {id:c, x:30 + cx*150 + this.r(0,20), y:30 + cy*110 + this.r(0,30), vx:0, vy:0};
-      const sx = this.rng() < .5 ? -1 : 1, sy = this.rng() < .5 ? -1 : 1, ax = this.r(80,160), ay = this.r(40,90);
-      e.sx = sx*ax; e.sy = sy*ay; this.els[c] = e;
-    });
-    this.applyMotion(); this.nextScroll = now() + this.r(500,1000);
-  }
-  applyMotion(){ for (const e of Object.values(this.els)){ e.vx = this.moving ? e.sx : 0; e.vy = this.moving ? e.sy : 0; } }
-  setMoving(m){ this.moving = m; this.applyMotion(); this.nextScroll = now() + this.r(500,1000); }
-  step(){
-    const t = now(), dt = Math.min(0.1, (t - this.last) / 1000); this.last = t;
+  applyMotion() { for (const e of Object.values(this.els)) { e.vx = this.moving ? e.sx : 0; e.vy = this.moving ? e.sy : 0; } }
+  setMoving(m) { this.moving = m; this.applyMotion(); }
+  step() {
+    const t = now(), dt = Math.min(.1, (t - this.last) / 1000); this.last = t;
     if (!this.moving) return;
-    for (const e of Object.values(this.els)){
-      e.x += e.vx*dt; e.y += e.vy*dt;
-      if (e.x < 5 || e.x > W-BW-5){ e.vx = -e.vx; e.sx = -e.sx; e.x = Math.min(Math.max(e.x,5),W-BW-5); }
-      if (e.y < 5 || e.y > H-BH-5){ e.vy = -e.vy; e.sy = -e.sy; e.y = Math.min(Math.max(e.y,5),H-BH-5); }
+    const lx = MAIN.x0 + 4, hx = MAIN.x1 - BW, ly = MAIN.y0 + 4, hy = MAIN.y1 - BH;
+    for (const e of Object.values(this.els)) {
+      e.x += e.vx * dt; e.y += e.vy * dt;
+      if (e.x < lx || e.x > hx) { e.vx = -e.vx; e.sx = -e.sx; e.x = Math.min(Math.max(e.x, lx), hx); }
+      if (e.y < ly || e.y > hy) { e.vy = -e.vy; e.sy = -e.sy; e.y = Math.min(Math.max(e.y, ly), hy); }
     }
-    if (t >= this.nextScroll){
-      const dy = (this.rng() < .5 ? -1 : 1) * this.r(30,60), lo = 5, hi = H-BH-5;
-      for (const e of Object.values(this.els)){ let y = e.y + dy; e.y = y < lo ? 2*lo - y : (y > hi ? 2*hi - y : y); }
-      this.nextScroll = t + this.r(500,1000);
+    if (t >= this.nextScroll) {
+      const dy = (this.rng() < .5 ? -1 : 1) * this.r(28, 50);
+      for (const e of Object.values(this.els)) { const y = e.y + dy; e.y = y < ly ? 2 * ly - y : y > hy ? 2 * hy - y : y; }
+      this.nextScroll = t + this.r(500, 1000);
     }
   }
-  layout(){
-    const b = {}; for (const e of Object.values(this.els)) b[e.id] = [e.x + BW/2, e.y + BH/2];
-    return {buttons:b, popup: this.popup ? [this.popup.x + PW - OKW/2 - 10, this.popup.y + PH - OKH/2 - 10] : null,
-            popupRect: this.popup ? [this.popup.x, this.popup.y, PW, PH] : null};
+  layout() {
+    const b = {}; for (const e of Object.values(this.els)) b[e.id] = [e.x + BW / 2, e.y + BH / 2];
+    const p = this.popup;
+    return {buttons: b, popup: p ? [p.x + PW - OKW / 2 - 12, p.y + PH - OKH / 2 - 12] : null, popupRect: p ? [p.x, p.y, PW, PH] : null,
+            hud: settings.hud && !settings.hudHidden ? this.hudText : null};   // captured frames contain the HUD only if it isn't excluded
   }
-  spawnPopup(){
-    if (this.popup) return;
-    this.popup = {x:Math.floor(this.r(20,W-PW-20)), y:Math.floor(this.r(20,H-PH-20)), tSpawn:now(), tVis:null, tClosed:null};
-    this.popupLog.push(this.popup);
-  }
-  click(x, y){
+  spawnPopup() { if (this.popup) return; this.popup = {x: Math.floor(this.r(MAIN.x0, W - PW - 14)), y: Math.floor(this.r(70, H - PH - 16)), tVis: null, tClosed: null}; this.popLog.push(this.popup); }
+  click(x, y) {
     const t = now(); let hit = null; const p = this.popup;
-    if (p){
-      const ox = p.x + PW - OKW - 10, oy = p.y + PH - OKH - 10;
-      if (x >= ox && x < ox+OKW && y >= oy && y < oy+OKH){ hit = "popup_ok"; p.tClosed = t; this.popup = null; }
-      else if (x >= p.x && x < p.x+PW && y >= p.y && y < p.y+PH) hit = "popup_body";
-    }
-    if (!hit) for (const e of Object.values(this.els)) if (x >= e.x && x < e.x+BW && y >= e.y && y < e.y+BH) hit = e.id;
-    this.clicks.push({t, x, y, hit}); this.flash.push({t, x, y, hit});
-    this.onClick && this.onClick(hit, t);
-    return hit;
+    if (p) { const ox = p.x + PW - OKW - 12, oy = p.y + PH - OKH - 12;
+      if (x >= ox && x < ox + OKW && y >= oy && y < oy + OKH) { hit = "popup_ok"; p.tClosed = t; this.popup = null; }
+      else if (x >= p.x && x < p.x + PW && y >= p.y && y < p.y + PH) hit = "popup_body"; }
+    if (!hit) for (const e of Object.values(this.els)) if (x >= e.x && x < e.x + BW && y >= e.y && y < e.y + BH) hit = e.id;
+    this.clicks.push({t, x, y, hit}); this.fx.push({t, x, y, ok: !!hit && hit !== "popup_body"});
+    const c = this.cursor; c.fx = c.x; c.fy = c.y; c.tx = x; c.ty = y; c.t = t;
+    this.onClick && this.onClick(hit, t); return hit;
   }
-  tick(){                       // called at 30 FPS: emit a frame
-    this.version++;
-    if (this.popup && this.popup.tVis === null) this.popup.tVis = now();
-    const fr = {version:this.version, t:now(), layout:this.layout()};
-    for (const s of this.subs) s(fr);
-  }
-  draw(ctx){
-    ctx.fillStyle = "#b9bdc4"; ctx.fillRect(0,0,W,H);
-    ctx.strokeStyle = "#a6abb3"; ctx.lineWidth = 1;
-    for (let x = 0; x < W; x += 24){ ctx.beginPath(); ctx.moveTo(x+.5,0); ctx.lineTo(x+.5,H); ctx.stroke(); }
-    for (let y = 0; y < H; y += 24){ ctx.beginPath(); ctx.moveTo(0,y+.5); ctx.lineTo(W,y+.5); ctx.stroke(); }
-    for (const e of Object.values(this.els)){
-      ctx.fillStyle = HEX[e.id]; ctx.beginPath(); ctx.roundRect(e.x, e.y, BW, BH, 8); ctx.fill();
-      ctx.fillStyle = "#fff"; ctx.font = "600 13px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(e.id.toUpperCase(), e.x + BW/2, e.y + BH/2);
+  tick() { this.version++; if (this.popup && this.popup.tVis === null) this.popup.tVis = now();
+    const fr = {version: this.version, t: now(), layout: this.layout()}; for (const s of this.subs) s(fr); }
+  draw(g) {
+    g.fillStyle = "#14171c"; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#1d2128"; g.fillRect(0, 0, W, 26);
+    ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(14 + i * 16, 13, 5, 0, 7); g.fill(); });
+    g.fillStyle = "#c9c6bf"; g.font = "500 12px Inter,sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("Ops Console · prod-eu-1", W / 2, 13);
+    g.fillStyle = "#171a20"; g.fillRect(0, 26, 118, H - 26);
+    g.textAlign = "left"; g.font = "500 12.5px Inter,sans-serif";
+    ["Services", "Deploys", "Incidents", "Runbooks", "Settings"].forEach((s, i) => {
+      if (i === 0) { g.fillStyle = "#262b35"; g.beginPath(); g.roundRect(8, 29 + i * 30, 102, 24, 6); g.fill(); }
+      g.fillStyle = i === 0 ? "#f1eee7" : "#8d94a0"; g.fillText(s, 20, 41 + i * 30); });
+    g.fillStyle = "#f1eee7"; g.font = "700 15px Inter,sans-serif"; g.fillText("checkout-api", 132, 46);
+    g.fillStyle = "#3ecf8e"; g.beginPath(); g.arc(236, 46, 4, 0, 7); g.fill();
+    g.fillStyle = "#8d94a0"; g.font = "12px Inter,sans-serif"; g.fillText("healthy · 12 pods · p95 84 ms", 246, 46);
+    g.strokeStyle = "#2a2f39"; g.lineWidth = 1; g.strokeRect(132.5, 304.5, 492, 46);
+    g.strokeStyle = "#3a6ea5"; g.lineWidth = 1.5; g.beginPath();
+    for (let i = 0; i <= 60; i++) { const x = 136 + i * 8.1, y = 330 - 12 * Math.sin(i * .45) * Math.cos(i * .13) - (i % 7 === 3 ? 6 : 0); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+    g.stroke(); g.fillStyle = "#6b7280"; g.font = "10.5px JetBrains Mono,monospace"; g.fillText("requests/s", 138, 314);
+    for (const e of Object.values(this.els)) {
+      g.fillStyle = "#232833"; g.strokeStyle = e.id === "rollback" ? "#6a2c2c" : "#363c49"; g.lineWidth = 1.5;
+      g.beginPath(); g.roundRect(e.x, e.y, BW, BH, 9); g.fill(); g.stroke();
+      g.fillStyle = DOTC[e.id]; g.beginPath(); g.arc(e.x + 16, e.y + BH / 2, 5, 0, 7); g.fill();
+      g.fillStyle = "#f1eee7"; g.font = "600 13px Inter,sans-serif"; g.textAlign = "left"; g.fillText(LABEL[e.id], e.x + 28, e.y + BH / 2 + 1);
     }
-    if (this.popup){
-      const p = this.popup;
-      ctx.fillStyle = "#f4f5f7"; ctx.strokeStyle = "#2a2d33"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect(p.x,p.y,PW,PH,6); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#4a4f59"; ctx.fillRect(p.x+1,p.y+1,PW-2,24);
-      ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.font = "600 13px system-ui"; ctx.fillText("ALERT", p.x+10, p.y+13);
-      ctx.fillStyle = "#222"; ctx.font = "13px system-ui"; ctx.fillText("Session expiring", p.x+14, p.y+52);
-      ctx.fillStyle = "#3a3f49"; ctx.beginPath(); ctx.roundRect(p.x+PW-OKW-10, p.y+PH-OKH-10, OKW, OKH, 5); ctx.fill();
-      ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText("OK", p.x+PW-OKW/2-10, p.y+PH-OKH/2-10);
-    }
-    const t = now();
-    this.flash = this.flash.filter(f => t - f.t < 800);
-    for (const f of this.flash){
-      const age = (t - f.t) / 800, ok = f.hit && f.hit !== "popup_body";
-      ctx.globalAlpha = 1 - age; ctx.strokeStyle = ok ? "#1f9d57" : "#d23c32"; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(f.x, f.y, 8 + 40*age, 0, 7); ctx.stroke();
-      ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.arc(f.x, f.y, 5, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
-    }
+    if (this.popup) { const p = this.popup;
+      g.fillStyle = "#0b0d10aa"; g.fillRect(118, 26, W - 118, H - 26);
+      g.fillStyle = "#1f232b"; g.strokeStyle = "#ff6b3d"; g.lineWidth = 1.5; g.beginPath(); g.roundRect(p.x, p.y, PW, PH, 10); g.fill(); g.stroke();
+      g.fillStyle = "#f1eee7"; g.font = "700 13.5px Inter,sans-serif"; g.textAlign = "left"; g.fillText("Session expiring", p.x + 14, p.y + 24);
+      g.fillStyle = "#9aa1ad"; g.font = "12px Inter,sans-serif"; g.fillText("Stay signed in to prod-eu-1?", p.x + 14, p.y + 46);
+      g.fillStyle = "#ff6b3d"; g.beginPath(); g.roundRect(p.x + PW - OKW - 12, p.y + PH - OKH - 12, OKW, OKH, 7); g.fill();
+      g.fillStyle = "#111"; g.font = "700 13px Inter,sans-serif"; g.textAlign = "center"; g.fillText("OK", p.x + PW - OKW / 2 - 12, p.y + PH - OKH / 2 - 11); }
+    if (settings.hud && this.hudText) {          // the agent's own overlay: always on top, click-through
+      g.fillStyle = "#0b0d10e6"; g.strokeStyle = "#ff6b3d"; g.lineWidth = 1; g.beginPath(); g.roundRect(HUD.x, HUD.y, HUD.w, HUD.h, 11); g.fill(); g.stroke();
+      g.fillStyle = "#f1eee7"; g.font = "600 11.5px JetBrains Mono,monospace"; g.textAlign = "left"; g.fillText(this.hudText.slice(0, 24), HUD.x + 10, HUD.y + 12); }
+    const t = now(); this.fx = this.fx.filter(f => t - f.t < 800);
+    for (const f of this.fx) { const a = (t - f.t) / 800; g.globalAlpha = 1 - a; g.strokeStyle = f.ok ? "#3ecf8e" : "#ff5a52"; g.lineWidth = 3;
+      g.beginPath(); g.arc(f.x, f.y, 8 + 34 * a, 0, 7); g.stroke(); g.globalAlpha = 1; }
+    const c = this.cursor, k = Math.min(1, (t - c.t) / 130), e = 1 - (1 - k) ** 3;
+    if (c.tx !== undefined) { c.x = c.fx + (c.tx - c.fx) * e; c.y = c.fy + (c.ty - c.fy) * e; }
+    g.save(); g.translate(c.x, c.y); g.fillStyle = "#f1eee7"; g.strokeStyle = "#111"; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 17); g.lineTo(4.5, 13); g.lineTo(8, 20); g.lineTo(10.5, 19); g.lineTo(7.2, 12); g.lineTo(13, 12); g.closePath(); g.fill(); g.stroke(); g.restore();
   }
 }
 
-/* ====================================================================== simulated model */
+/* ================================================================== simulated model */
 class Model {
-  constructor(){ this.connected = false; this.cacheWarm = false; this.busy = Promise.resolve();
-    this.calls = 0; this.cancelled = 0; this.inTok = 0; this.cachedTok = 0; this.outTok = 0; }
-  cost(){ return (this.inTok*PRICE.inp + this.cachedTok*PRICE.cached + this.outTok*PRICE.out) / 1e6; }
-  async connect(){ await sleep(jit(P.connSetup)); this.connected = true; }
-  oracle(frame, text, standing, terse){
-    const lay = frame.layout, cmds = [];
-    if (standing && lay.popup) cmds.push({op:"click", x:lay.popup[0], y:lay.popup[1], target:"popup_ok"});
-    for (const tg of parseIntent(text)) if (lay.buttons[tg]) cmds.push({op:"click", x:lay.buttons[tg][0], y:lay.buttons[tg][1], target:tg});
-    if (!cmds.length) cmds.push({op:"wait"});
+  constructor() { this.connected = false; this.cacheWarm = false; this.busy = Promise.resolve(); this.calls = 0; this.cancelled = 0; this.inTok = 0; this.cachedTok = 0; this.outTok = 0; }
+  cost() { return (this.inTok * PRICE.inp + this.cachedTok * PRICE.cached + this.outTok * PRICE.out) / 1e6; }
+  async connect() { await sleep(jit(P.connSetup)); this.connected = true; }
+  oracle(fr, text, standing, terse) {
+    const lay = fr.layout, cmds = [];
+    if (standing && lay.popup) cmds.push({op: "click", x: lay.popup[0], y: lay.popup[1], target: "popup_ok"});
+    for (const tg of parseIntent(text)) if (lay.buttons[tg]) cmds.push({op: "click", x: lay.buttons[tg][0], y: lay.buttons[tg][1], target: tg});
+    if (!cmds.length) cmds.push({op: "wait"});
     if (terse) return cmds.map(c => JSON.stringify(c)).join("\n") + "\n";
-    let out = `Observation: the screenshot shows ${Object.keys(lay.buttons).length} buttons${lay.popup ? " and an alert dialog" : ""}. Let me work out what the user asked for.\n`;
-    for (const c of cmds){ if (c.op === "click") out += `Thought: I need to click the ${c.target} control. In the screenshot it is the element labelled ${c.target.toUpperCase()}, centred near (${Math.round(c.x)}, ${Math.round(c.y)}). Clicking its centre should complete this step.\nAction: `; out += JSON.stringify(c) + "\n"; }
+    let out = `Observation: the screenshot shows the ops console for checkout-api${lay.popup ? " with a session dialog" : ""}. Let me work out what the user asked for.\n`;
+    for (const c of cmds) { if (c.op === "click") out += `Thought: I need to click ${c.target}. It is the control labelled ${LABEL[c.target] || "OK"}, centred near (${Math.round(c.x)}, ${Math.round(c.y)}). Clicking its centre should complete this step.\nAction: `; out += JSON.stringify(c) + "\n"; }
     return out;
   }
-  /* async generator of 4-char tokens; one request at a time per session; abortable */
-  async *stream(frame, text, standing, o, signal){
+  async *stream(fr, text, standing, o, signal) {
     const prev = this.busy; let release; this.busy = new Promise(r => release = r); await prev;
     try {
       if (signal && signal.aborted) return;
       this.calls++;
-      const cached = (o.cache && this.cacheWarm) ? TOK.system : 0;
-      const unc = TOK.system - cached + TOK.image + TOK.intent;
+      const cached = o.cache && this.cacheWarm ? TOK.system : 0, unc = TOK.system - cached + TOK.image + TOK.intent;
       this.inTok += unc; this.cachedTok += cached;
-      let ttft = jit(P.rtt/2);
+      let ttft = jit(P.rtt / 2);
       if (!(o.persistent && this.connected)) ttft += jit(P.connSetup);
       if (!o.preupload) ttft += jit(P.upload);
-      ttft += jit(P.server) + jit(unc/P.prefill*1000 + cached/(P.prefill*P.cachedX)*1000) + jit(P.rtt/2);
+      ttft += jit(P.server) + jit(unc / P.prefill * 1000 + cached / (P.prefill * P.cachedX) * 1000) + jit(P.rtt / 2);
       let done = false;
       try {
-        await sleep(ttft);
-        if (signal && signal.aborted) return;
-        if (o.persistent) this.connected = true;
-        if (o.cache) this.cacheWarm = true;
-        const full = this.oracle(frame, text, standing, o.terse);
-        for (let i = 0; i < full.length; i += 4){
-          await sleep(jit(1000/P.tps, P.jitter/2));
-          if (signal && signal.aborted) return;
-          this.outTok++; yield full.slice(i, i+4);
-        }
+        await sleep(ttft); if (signal && signal.aborted) return;
+        if (o.persistent) this.connected = true; if (o.cache) this.cacheWarm = true;
+        const full = this.oracle(fr, text, standing, o.terse);
+        for (let i = 0; i < full.length; i += 4) { await sleep(jit(1000 / P.tps, P.jitter / 2)); if (signal && signal.aborted) return; this.outTok++; yield full.slice(i, i + 4); }
         done = true;
       } finally { if (!done) this.cancelled++; }
     } finally { release(); }
   }
 }
-
-/* streaming JSON-object parser */
 class CommandParser {
-  constructor(){ this.buf = ""; }
-  feed(chunk){
-    this.buf += chunk; const out = [];
-    for(;;){
-      const s = this.buf.indexOf("{"); if (s < 0){ this.buf = ""; return out; }
-      let depth = 0, end = -1, inS = false, esc = false;
-      for (let i = s; i < this.buf.length; i++){
-        const c = this.buf[i];
-        if (inS){ if (esc) esc = false; else if (c === "\\") esc = true; else if (c === '"') inS = false; }
-        else if (c === '"') inS = true;
-        else if (c === "{") depth++;
-        else if (c === "}"){ if (--depth === 0){ end = i; break; } }
-      }
-      if (end < 0){ this.buf = this.buf.slice(s); return out; }
-      try { out.push(JSON.parse(this.buf.slice(s, end+1))); } catch(e){}
-      this.buf = this.buf.slice(end+1);
-    }
-  }
+  constructor() { this.buf = ""; }
+  feed(chunk) { this.buf += chunk; const out = [];
+    for (;;) { const s = this.buf.indexOf("{"); if (s < 0) { this.buf = ""; return out; }
+      let d = 0, end = -1, inS = false, es = false;
+      for (let i = s; i < this.buf.length; i++) { const c = this.buf[i];
+        if (inS) { if (es) es = false; else if (c === "\\") es = true; else if (c === '"') inS = false; }
+        else if (c === '"') inS = true; else if (c === "{") d++; else if (c === "}" && --d === 0) { end = i; break; } }
+      if (end < 0) { this.buf = this.buf.slice(s); return out; }
+      try { out.push(JSON.parse(this.buf.slice(s, end + 1))); } catch (e) {}
+      this.buf = this.buf.slice(end + 1); } }
 }
 
-/* ====================================================================== agents */
+/* ================================================================== agents */
 class Agent {
-  constructor(desk, ui){ this.desk = desk; this.ui = ui; this.model = new Model(); this.cur = null; this.frames = 0;
-    this.standing = true; this.hot = {observe:0, listen:0, infer:0, execute:0}; }
-  setStanding(v){ this.standing = v; }
-  pulse(k){ this.hot[k] = now(); }
+  constructor(desk) { this.desk = desk; this.model = new Model(); this.standing = true; this.frames = 0; this.halted = false;
+    this.tr = {frames: [], listen: [], infer: [], exec: []}; this.pending = null; this.askUI = null; }
+  mark(lane, v) { this.tr[lane].push(v); }
+  trim() { const lim = now() - 7000; for (const k in this.tr) { const a = this.tr[k]; while (a.length && (a[0].t1 || a[0].t) < lim && (a[0].t1 !== null)) a.shift(); } }
+  askConfirm(target) {                       // resolves true / false; 8 s of silence counts as no
+    if (this.pending) this.pending.resolve(false);
+    return new Promise(res => {
+      const p = {target, t: now(), resolve: v => { if (this.pending !== p) return; clearTimeout(p.timer); this.pending = null; this.askUI && this.askUI(null); this.onAnswer && this.onAnswer(v); res(v); }};
+      p.timer = setTimeout(() => p.resolve(false), 8000);
+      this.pending = p; this.askUI && this.askUI(p);
+    });
+  }
+  confirm(ok) { this.pending && this.pending.resolve(ok); }
 }
 
 class SequentialAgent extends Agent {
-  constructor(d, ui){ super(d, ui); this.q = []; this.wake = null; this.stats = {}; this.run(); }
-  onFrame(fr){ this.cur = fr; this.frames++; this.pulse("observe"); }
-  onSpeech(ev){ if (ev.kind === "final"){ this.q.push(ev.text); this.pulse("listen"); this.wake && this.wake(); } }
-  async run(){
-    for(;;){
+  constructor(d) { super(d); this.q = []; this.cur = null; this.gen = 0; this.inCall = false; this.speaking = false; this.dropFinal = false; this.run(); }
+  onFrame(fr) { this.cur = fr; this.frames++; this.mark("frames", {t: fr.t, used: false, v: fr.version}); }
+  onSpeech(ev) {
+    if (ev.kind === "partial") { this.speaking = true; return; }
+    if (ev.kind !== "final") return;
+    this.speaking = false; this.mark("listen", {t: now()});
+    const w = words(ev.text);
+    if (this.pending) { if (w.some(x => NO.has(x))) return this.confirm(false); if (w.some(x => YES.has(x))) return this.confirm(true); }
+    if (w.length && STOPW.has(w[w.length - 1]) && w.length <= 3) { this.stop(); return; }
+    if (this.dropFinal) { this.dropFinal = false; return; }
+    this.halted = false; this.q.push(ev.text);
+  }
+  stop() { this.gen++; this.halted = true; this.dropFinal = this.speaking; this.q = []; this.confirm(false); }
+  busy() { return this.inCall; }
+  async run() {
+    for (;;) {
+      if (this.halted) { await sleep(30); continue; }
       let text = "";
-      if (this.standing){ text = this.q.length ? this.q.shift() : ""; }
-      else { while (!this.q.length){ await new Promise(r => this.wake = r); if (this.standing) break; } this.wake = null; if (!this.q.length) continue; text = this.q.shift(); }
-      await sleep(P.capture);
-      const fr = this.cur; if (!fr){ await sleep(50); continue; }
-      this.pulse("infer");
-      let resp = ""; for await (const c of this.model.stream(fr, text, this.standing, {persistent:false, cache:false, preupload:false, terse:false})) resp += c;
-      for (const cmd of new CommandParser().feed(resp)) if (cmd.op === "click"){ this.pulse("execute"); this.desk.click(cmd.x, cmd.y); }
-      if (!this.standing) {} else await sleep(0);
+      if (this.standing) text = this.q.length ? this.q.shift() : "";
+      else { if (!this.q.length) { await sleep(25); continue; } text = this.q.shift(); }
+      const gen = this.gen;
+      await sleep(P.capture); const fr = this.cur; if (!fr) { await sleep(50); continue; }
+      for (let i = this.tr.frames.length - 1; i >= 0; i--) if (this.tr.frames[i].v === fr.version) { this.tr.frames[i].used = true; break; }
+      const span = {t: now(), t1: null, cut: false}; this.mark("infer", span); this.inCall = true;
+      let resp = ""; try { for await (const c of this.model.stream(fr, text, this.standing, {persistent: false, cache: false, preupload: false, terse: false})) resp += c; }
+      finally { this.inCall = false; span.t1 = now(); }
+      if (gen !== this.gen) { span.cut = true; continue; }          // stopped while blocked: the answer is paid for and thrown away
+      for (const cmd of new CommandParser().feed(resp)) {
+        if (cmd.op !== "click" || this.halted) continue;
+        if (settings.confirm && cmd.target === "rollback") { const ok = await this.askConfirm("rollback"); if (!ok || this.halted) continue; }
+        this.mark("exec", {t: now()}); this.desk.click(cmd.x, cmd.y);
+      }
     }
   }
 }
 
 class PipelinedAgent extends Agent {
-  constructor(d, ui){
-    super(d, ui);
-    this.latest = null; this.latestSeen = true; this.dropped = 0;
-    this.intent = {text:"", targets:[], epoch:0, committed:-1, final:false};
-    this.actions = []; this.actWake = null; this.wake = null; this.wakeFlag = false;
+  constructor(d) {
+    super(d);
+    this.latest = null; this.seen = true; this.dropped = 0;
+    this.it = {text: "", targets: [], epoch: 0, committed: -1};
+    this.actions = []; this.actWake = null; this.wakeR = null; this.wakeF = false;
     this.inflight = null; this.rerun = false; this.doneEpoch = 0;
-    this.watchDirty = false; this.lastSig = null; this.watchGap = 0; this.lastWatch = -1e9; this.delayedT = null;
-    this.stats = {staleEpoch:0, targetLost:0, relocated:0, cancelled:0, deferred:0, tooOld:0};
-    this.commitTimer = null; this.warm = false;
+    this.dirty = false; this.lastSig = null; this.gap = 0; this.lastWatch = -1e9; this.delayed = null;
+    this.st = {stale: 0, lost: 0, reaimed: 0, cancelled: 0, stopDrops: 0};
+    this.confirmed = new Set(); this.hudI = 0; this.lastExec = 0;
     this.model.connect(); this.inferLoop(); this.execLoop();
-    setInterval(() => { if (this.standing){ this.watchDirty = true; this.kick(); } }, 20000);   // heartbeat
+    setInterval(() => { if (this.standing && !this.halted) { this.dirty = true; this.kick(); } }, 20000);
+    setInterval(() => this.hudTick(), 100);
   }
-  kick(){ this.wakeFlag = true; if (this.wake){ const w = this.wake; this.wake = null; w(); } }
+  hudTick() { const s = "|/-\\"[this.hudI++ % 4];
+    this.desk.hudText = this.pending ? "confirm rollback?" : this.halted ? "STOPPED" : this.inflight && !this.inflight.done ? s + " thinking" : `${s} watching ${(this.hudI / 10).toFixed(1)}s`; }
+  kick() { this.wakeF = true; if (this.wakeR) { const w = this.wakeR; this.wakeR = null; w(); } }
+  actKick() { if (this.actWake) { const w = this.actWake; this.actWake = null; w(); } }
   /* observe */
-  onFrame(fr){
-    this.frames++; this.pulse("observe");
-    if (!this.latestSeen) this.dropped++;
-    this.latest = fr; this.latestSeen = false;
-    if (this.standing && !this.watchDirty){
-      const sig = fr.layout, prev = this.lastSig;
-      if (!prev || this.changed(prev, sig)){ this.watchDirty = true; this.kick(); }
-    }
+  onFrame(fr) {
+    this.frames++; if (!this.seen) this.dropped++; this.latest = fr; this.seen = false;
+    this.mark("frames", {t: fr.t, used: false, v: fr.version});
+    if (this.standing && !this.dirty && !this.halted && (!this.lastSig || this.changed(this.lastSig, fr.layout))) { this.dirty = true; this.kick(); }
   }
-  changed(a, b){
-    if (!!a.popup !== !!b.popup) return true;
-    let d = 0; for (const k in b.buttons) d += Math.abs(a.buttons[k][0]-b.buttons[k][0]) + Math.abs(a.buttons[k][1]-b.buttons[k][1]);
+  changed(a, b) {
+    if (!!a.popup !== !!b.popup || a.hud !== b.hud) return true;          // an un-hidden HUD looks like "the screen changed"
+    let d = 0; for (const k in b.buttons) d += Math.abs(a.buttons[k][0] - b.buttons[k][0]) + Math.abs(a.buttons[k][1] - b.buttons[k][1]);
     return d > 6;
   }
   /* listen */
-  onSpeech(ev){
-    this.pulse("listen"); const it = this.intent;
-    if (ev.kind === "partial" || ev.kind === "final"){
+  onSpeech(ev) {
+    const w = words(ev.text); this.mark("listen", {t: now(), dim: ev.kind === "commit"});
+    if (w.length && STOPW.has(w[w.length - 1]) && w.length <= 3) { if (!this.halted) this.stop(); return; }
+    if (this.pending) {
+      if (w.some(x => NO.has(x))) return this.confirm(false);                                  // "no" acts at once
+      if (w.some(x => YES.has(x))) { if (ev.kind !== "partial") this.confirm(true); return; }   // "yes" only after a pause
+    }
+    const it = this.it;
+    if (ev.kind === "partial" || ev.kind === "final") {
       it.text = ev.text; const t = parseIntent(ev.text);
-      const changed = t.join() !== it.targets.join();
-      if (changed){ it.targets = t; it.epoch++; it.final = false; this.epochChanged(); }
-      if (ev.kind === "final"){ it.final = true; this.commit(); }
-    } else if (ev.kind === "commit") this.commit();      // VAD heard a pause
+      if (t.join() !== it.targets.join()) { it.targets = t; it.epoch++; this.epochChanged(); }
+    }
+    if (ev.kind === "commit" || ev.kind === "final") { it.committed = it.epoch; this.actKick(); }
   }
-  commit(){ this.intent.committed = this.intent.epoch; this.actKick(); }
-  epochChanged(){
+  epochChanged() {
+    if (this.it.targets.length) this.halted = false;
+    if (this.pending) this.confirm(false);
     const f = this.inflight;
-    if (f && !f.done && f.epoch !== null && f.epoch !== this.intent.epoch){ f.ctl.abort(); this.stats.cancelled++; }
-    if (this.intent.targets.length) this.kick();
+    if (f && !f.done && f.epoch !== null && f.epoch !== this.it.epoch) { f.ctl.abort(); this.st.cancelled++; f.span.cut = true; }
+    if (this.it.targets.length) this.kick();
   }
+  stop() {
+    this.halted = true; const f = this.inflight;
+    if (f && !f.done) { f.ctl.abort(); this.st.cancelled++; f.span.cut = true; }
+    this.st.stopDrops += this.actions.length; this.actions = []; this.confirm(false); this.doneEpoch = this.it.epoch; this.actKick();
+  }
+  busy() { return !!(this.inflight && !this.inflight.done) || this.actions.length > 0; }
   /* infer */
-  async inferLoop(){
-    for(;;){
-      if (!this.wakeFlag) await new Promise(r => this.wake = r);
-      this.wakeFlag = false;
-      if (this.inflight && !this.inflight.done){ this.rerun = true; continue; }
-      const it = this.intent;
-      const goal = it.targets.length > 0 && it.epoch !== this.doneEpoch;
-      let watch = this.standing && this.watchDirty;
-      if (watch && !goal){
-        const t = now();
-        if (t - this.lastWatch > 3000) this.watchGap = 0;
-        const wait = this.lastWatch + this.watchGap - t;
-        if (wait > 0){ if (!this.delayedT) this.delayedT = setTimeout(() => { this.delayedT = null; this.kick(); }, wait); this.stats.deferred++; continue; }
-        this.lastWatch = t;
-      }
+  async inferLoop() {
+    for (;;) {
+      if (!this.wakeF) await new Promise(r => this.wakeR = r);
+      this.wakeF = false;
+      if (this.inflight && !this.inflight.done) { this.rerun = true; continue; }
+      if (this.halted) continue;
+      const it = this.it, goal = it.targets.length > 0 && it.epoch !== this.doneEpoch;
+      const watch = this.standing && this.dirty;
+      if (watch && !goal) { const t = now(); if (t - this.lastWatch > 3000) this.gap = 0;
+        const wait = this.lastWatch + this.gap - t;
+        if (wait > 0) { if (!this.delayed) this.delayed = setTimeout(() => { this.delayed = null; this.kick(); }, wait); continue; }
+        this.lastWatch = t; }
       if (!(goal || watch)) continue;
-      const epoch = goal ? it.epoch : null, text = goal ? it.text : "";
-      this.watchDirty = false;
-      const fr = this.latest; if (!fr) continue; this.latestSeen = true; this.lastSig = fr.layout;
-      this.infer(fr, epoch, text);
+      const fr = this.latest; if (!fr) continue;
+      this.dirty = false; this.seen = true; this.lastSig = fr.layout;
+      for (let i = this.tr.frames.length - 1; i >= 0; i--) if (this.tr.frames[i].v === fr.version) { this.tr.frames[i].used = true; break; }
+      this.infer(fr, goal ? it.epoch : null, goal ? it.text : "");
     }
   }
-  async infer(fr, epoch, text){
-    const ctl = new AbortController(), job = {ctl, epoch, done:false}; this.inflight = job; this.pulse("infer");
+  async infer(fr, epoch, text) {
+    const ctl = new AbortController(), span = {t: now(), t1: null, cut: false}, job = {ctl, epoch, done: false, span};
+    this.inflight = job; this.mark("infer", span);
     const parser = new CommandParser(); let found = false;
-    try {
-      for await (const chunk of this.model.stream(fr, text, this.standing, {persistent:true, cache:true, preupload:true, terse:true}, ctl.signal)){
-        for (const cmd of parser.feed(chunk)){ if (cmd.op === "click") found = true; this.actions.push({cmd, epoch, fr, t:now()}); this.actKick(); }
-      }
-    } finally { job.done = true; }
-    if (ctl.signal.aborted) { if (this.rerun){ this.rerun = false; this.kick(); } return; }
-    if (epoch !== null && epoch === this.intent.epoch) this.doneEpoch = epoch;
-    if (epoch === null) this.watchGap = found ? 0 : Math.min(Math.max(250, this.watchGap*2), 2000);
-    if (this.rerun){ this.rerun = false; this.kick(); }
+    try { for await (const ch of this.model.stream(fr, text, this.standing, {persistent: true, cache: true, preupload: true, terse: true}, ctl.signal))
+      for (const cmd of parser.feed(ch)) { if (cmd.op === "click") found = true; if (!this.halted) { this.actions.push({cmd, epoch, fr}); this.actKick(); } } }
+    finally { job.done = true; span.t1 = now(); }
+    if (!ctl.signal.aborted) {
+      if (epoch !== null && epoch === this.it.epoch) this.doneEpoch = epoch;
+      if (epoch === null) this.gap = found ? 0 : Math.min(Math.max(250, this.gap * 2), 2000);
+    }
+    if (this.rerun) { this.rerun = false; this.kick(); }
   }
   /* execute */
-  actKick(){ if (this.actWake){ const w = this.actWake; this.actWake = null; w(); } }
-  reinfer(a){ if (a.epoch === null) this.watchDirty = true; else if (a.epoch === this.intent.epoch) this.doneEpoch = -1; this.kick(); }
-  async execLoop(){
-    for(;;){
-      if (!this.actions.length){ await new Promise(r => this.actWake = r); continue; }
+  reinfer(a) { if (a.epoch === null) this.dirty = true; else if (a.epoch === this.it.epoch) this.doneEpoch = -1; this.kick(); }
+  async execLoop() {
+    for (;;) {
+      if (!this.actions.length) { await new Promise(r => this.actWake = r); continue; }
       const a = this.actions[0];
-      if (a.cmd.op !== "click"){ this.actions.shift(); continue; }
-      if (a.epoch !== null){
-        if (a.epoch !== this.intent.epoch){ this.actions.shift(); this.stats.staleEpoch++; continue; }
-        if (this.intent.committed < a.epoch){ await new Promise(r => this.actWake = r); continue; }   // commit gate
+      if (a.cmd.op !== "click" || this.halted) { this.actions.shift(); continue; }
+      if (a.epoch !== null) {
+        if (a.epoch !== this.it.epoch) { this.actions.shift(); this.st.stale++; continue; }
+        if (this.it.committed < a.epoch) { await new Promise(r => this.actWake = r); continue; }      // commit gate
       }
       this.actions.shift();
-      if (now() - a.fr.t > 2500){ this.stats.tooOld++; this.reinfer(a); continue; }
-      let {x, y} = a.cmd; const cur = this.latest;
-      if (cur && cur.version !== a.fr.version){
-        const tgt = a.cmd.target, lay = cur.layout;
-        let np = tgt === "popup_ok" ? lay.popup : lay.buttons[tgt];
-        if (!np){ this.stats.targetLost++; this.reinfer(a); continue; }
-        if (tgt !== "popup_ok" && lay.popupRect){ const [px,py,pw,ph] = lay.popupRect;
-          if (np[0] > px-BW/2 && np[0] < px+pw+BW/2 && np[1] > py-BH/2 && np[1] < py+ph+BH/2){ this.stats.targetLost++; this.reinfer(a); continue; } }
-        if (Math.abs(np[0]-x) > 2 || Math.abs(np[1]-y) > 2){ this.stats.relocated++; x = np[0]; y = np[1]; }
+      let confirmed = false; const key = a.epoch + ":" + a.cmd.target;
+      if (settings.confirm && a.cmd.target === "rollback") {
+        if (!this.confirmed.has(key)) { const ok = await this.askConfirm("rollback");
+          if (!ok || this.halted || (a.epoch !== null && a.epoch !== this.it.epoch)) continue; this.confirmed.add(key); }
+        confirmed = true;
       }
-      this.pulse("execute"); this.desk.click(x, y);
+      if (!confirmed && now() - a.fr.t > 2500) { this.reinfer(a); continue; }
+      let {x, y} = a.cmd; const cur = this.latest;
+      if (cur && cur.version !== a.fr.version) {                    // late binding against the newest frame
+        const tg = a.cmd.target, lay = cur.layout, np = tg === "popup_ok" ? lay.popup : lay.buttons[tg];
+        let covered = false;
+        if (np && tg !== "popup_ok" && lay.popupRect) { const [px, py, pw, ph] = lay.popupRect; covered = np[0] > px - BW / 2 && np[0] < px + pw + BW / 2 && np[1] > py - BH / 2 && np[1] < py + ph + BH / 2; }
+        if (!np || covered) { this.st.lost++; this.reinfer(a); continue; }
+        if (Math.abs(np[0] - x) > 2 || Math.abs(np[1] - y) > 2) { this.st.reaimed++; x = np[0]; y = np[1]; }
+      }
+      if (this.halted) continue;
+      this.mark("exec", {t: now()}); this.lastExec = now(); this.desk.click(x, y);
     }
   }
 }
 
-/* ====================================================================== speech simulation + mic */
-const listeners = [];                       // agents' onSpeech
-let lastSpeechEnd = 0, currentCmd = null, speechTimers = [];
-function emitSpeech(kind, text){ for (const l of listeners) l({kind, text}); if (kind === "commit") return; document.getElementById("speech").innerHTML = text ? `<b>you:</b> “${text.replace(/</g,"&lt;")}” <em>${kind === "final" ? "(final transcript)" : "(streaming…)"}</em>` : ""; }
-function beginCommand(words){
-  currentCmd = {t0: now(), words: words.join(" "), final: null, id: Date.now()};
-  panels.forEach(p => p.startCmd(currentCmd));
-}
-function speakWords(words, pauses = {}){
-  speechTimers.forEach(clearTimeout); speechTimers = [];
-  beginCommand(words);
-  let t = 0; const spoken = [];
-  words.forEach((w,i) => {
-    t += SPEECH.wordDur; spoken.push(w); const txt = spoken.join(" ");
-    speechTimers.push(setTimeout(() => emitSpeech("partial", txt), t + SPEECH.sttLag));
-    if (i < words.length - 1) t += (pauses[i] || 0);
-  });
-  const full = words.join(" "), end = t;
-  // VAD fires only on a real pause (>= 250 ms), exactly like the Python simulator
-  { let tt = 0; const sp = []; words.forEach((w,i) => { tt += SPEECH.wordDur; sp.push(w);
-      if (i < words.length - 1 && (pauses[i] || 0) >= SPEECH.vadGap){ const txt = sp.join(" "); speechTimers.push(setTimeout(() => emitSpeech("commit", txt), tt + SPEECH.vadGap)); }
-      if (i < words.length - 1) tt += (pauses[i] || 0); }); }
-  speechTimers.push(setTimeout(() => emitSpeech("commit", full), end + SPEECH.vadGap));
-  speechTimers.push(setTimeout(() => { lastSpeechEnd = now(); panels.forEach(p => p.speechEnded(currentCmd, lastSpeechEnd - SPEECH.sttLag)); }, end + SPEECH.sttLag));
-  speechTimers.push(setTimeout(() => emitSpeech("final", full), end + SPEECH.endpoint + SPEECH.finalProc));
-  return end;
-}
-function sayText(txt){
-  const words = txt.trim().split(/\s+/).filter(Boolean); if (!words.length) return;
-  const pauses = {}; words.forEach((w,i) => { if (CORR.has(w.toLowerCase()) && i > 0) pauses[i-1] = 200; });   // natural hesitation before "no"
-  speakWords(words, pauses);
-}
-
-/* real microphone through the browser's own streaming STT */
-let rec = null, micOn = false, micCommit = null;
-function note(msg){ document.getElementById("speech").innerHTML = '<span class="bad">' + msg + '</span>'; }
-function toggleMic(btn){
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR){ note("This browser has no speech recognition. Use Chrome or Edge, or type a command."); return; }
-  if (micOn){ rec && rec.stop(); return; }
-  rec = new SR(); rec.interimResults = true; rec.continuous = false; rec.lang = "en-US";
-  let started = false, lastTxt = "";
-  rec.onstart = () => { micOn = true; btn.classList.add("on"); btn.textContent = "🎙 Listening… (click to stop)"; };
-  rec.onresult = e => {
-    let txt = ""; for (const r of e.results) txt += r[0].transcript; txt = txt.trim(); if (!txt) return;
-    if (!started){ started = true; beginCommand(txt.split(/\s+/)); }
-    const final = e.results[e.results.length-1].isFinal;
-    if (txt !== lastTxt){ lastTxt = txt; lastSpeechEnd = now(); currentCmd.words = txt; emitSpeech("partial", txt);
-      clearTimeout(micCommit); micCommit = setTimeout(() => emitSpeech("commit", txt), 500); }
-    if (final){ panels.forEach(p => p.speechEnded(currentCmd, lastSpeechEnd)); emitSpeech("final", txt); }
-  };
-  rec.onend = () => { micOn = false; btn.classList.remove("on"); btn.textContent = "🎙 Use microphone"; };
-  rec.onerror = e => { micOn = false; btn.classList.remove("on"); btn.textContent = "🎙 Use microphone"; if (e.error === "not-allowed" || e.error === "service-not-allowed") note("Microphone is blocked here. Allow it in the browser, or open the GitHub Pages version in Chrome. Typing works everywhere."); else if (e.error !== "no-speech" && e.error !== "aborted") note("Microphone: " + e.error); };
-  try { rec.start(); } catch(err){ note("Microphone is not available here. Typing works everywhere."); }
-}
-
-/* ====================================================================== panels (UI per agent) */
-class Panel {
-  constructor(root, title, tag, kind, seed){
-    this.kind = kind; this.desk = new Desktop(seed);
-    root.innerHTML = `<div class="card"><h2>${title}</h2><div class="tag">${tag}</div>
-      <canvas width="${W}" height="${H}"></canvas><div class="status idle">Say something…</div>
-      <div class="loops"><i data-k="observe">observe</i><i data-k="listen">listen</i><i data-k="infer">infer</i><i data-k="execute">execute</i></div>
-      <ul class="log"></ul><div class="stats"></div></div>`;
-    this.cv = root.querySelector("canvas"); this.ctx = this.cv.getContext("2d");
-    this.st = root.querySelector(".status"); this.logEl = root.querySelector(".log"); this.statsEl = root.querySelector(".stats");
-    this.loopEls = [...root.querySelectorAll(".loops i")];
-    this.agent = kind === "seq" ? new SequentialAgent(this.desk) : new PipelinedAgent(this.desk);
-    this.desk.subs.push(fr => this.agent.onFrame(fr));
-    listeners.push(ev => this.agent.onSpeech(ev));
-    this.cmd = null; this.cmdDone = false; this.popLat = [];
-    this.desk.onClick = (hit, t) => this.onClick(hit, t);
-    this.cv.addEventListener("click", e => { const r = this.cv.getBoundingClientRect(); this.desk.click((e.clientX-r.left)*W/r.width, (e.clientY-r.top)*H/r.height); });
-  }
-  startCmd(c){ this.cmd = c; this.got = new Set(); this.cmdDone = false; this.cmdEnd = null; this.cmdTargets = parseIntent(c.words); this.st.className = "status idle"; this.st.textContent = "listening…"; }
-  speechEnded(c, t){ if (this.cmd === c){ this.cmdEnd = t; this.cmdTargets = parseIntent(c.words); if (!this.cmdDone){ this.st.className = "status wait"; } } }
-  log(html){ const li = document.createElement("li"); li.innerHTML = html; this.logEl.prepend(li); while (this.logEl.children.length > 30) this.logEl.lastChild.remove(); }
-  onClick(hit, t){
-    const label = hit ? hit.replace("_", " ").toUpperCase() : "empty space";
-    if (hit === "popup_ok"){
-      const p = this.desk.popupLog[this.desk.popupLog.length-1]; const ms = p && p.tVis ? t - p.tVis : null;
-      if (ms !== null){ this.log(`<span class="ok">✓ alert dismissed ${ms.toFixed(0)} ms after it appeared</span>`); this.popLat.push(ms); this.st.className = "status ok"; this.st.textContent = `✓ alert dismissed in ${ms.toFixed(0)} ms`; }
-      return;
-    }
-    if (!this.cmd) { this.log(`click on ${label}`); return; }
-    const tg = this.cmdTargets || [], good = hit && tg.includes(hit) && !this.got.has(hit);
-    if (good){
-      this.got.add(hit); const ms = this.cmdEnd ? t - this.cmdEnd : null;
-      const txt = ms !== null && ms >= 0 ? `${ms.toFixed(0)} ms after you stopped talking` : `while you were still talking (${(t - this.cmd.t0).toFixed(0)} ms in)`;
-      this.log(`<span class="ok">✓ ${label}: ${txt}</span>`); this.st.className = "status ok"; this.st.textContent = `✓ ${label} in ${txt}`; this.cmdDone = true;
-    } else {
-      this.log(`<span class="bad">✗ clicked ${label}${tg.length ? " (wanted " + tg.join(", ").toUpperCase() + ")" : ""}</span>`);
-      this.st.className = "status bad"; this.st.textContent = `✗ clicked ${label}`;
-    }
-  }
-  draw(){
-    this.desk.draw(this.ctx);
-    const a = this.agent, t = now(), m = a.model;
-    this.loopEls.forEach(el => el.classList.toggle("hot", t - a.hot[el.dataset.k] < 120));
-    if (this.cmd && !this.cmdDone && this.cmdEnd && this.st.className.includes("wait")) this.st.textContent = `… still working ${(t - this.cmdEnd).toFixed(0)} ms`;
-    const st = a.stats || {};
-    const cells = [
-      [m.calls, "model calls"], ["$" + m.cost().toFixed(4), "spent so far"],
-      [this.kind === "pipe" ? a.dropped : "–", "frames dropped on purpose"], [a.frames, "frames seen"],
-      [this.kind === "pipe" ? m.cancelled : "–", "cancelled streams"], [this.kind === "pipe" ? st.staleEpoch : "–", "stale actions dropped"],
-      [this.kind === "pipe" ? st.relocated : "–", "clicks re-aimed"], [this.kind === "pipe" ? st.targetLost : "–", "clicks dropped (target gone)"]];
-    this.statsEl.innerHTML = cells.map(([v,l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
-  }
-}
-
-/* ====================================================================== wiring */
-const SEED = 4;
-const panels = [
-  new Panel(document.getElementById("pA"), "Traditional loop", "screenshot → upload → model thinks out loud → act, one step at a time", "seq", SEED),
-  new Panel(document.getElementById("pB"), "SkyDrive pipeline", "observe · listen · infer · execute: concurrent, speculative, cancellable", "pipe", SEED)
-];
-// identical worlds: tick both desktops in lockstep
-setInterval(() => { panels.forEach(p => p.desk.step()); panels.forEach(p => p.desk.tick()); }, 1000/30);
-(function loop(){ panels.forEach(p => p.draw()); requestAnimationFrame(loop); })();
-
+/* ================================================================== speech: simulated stream + real mic */
+const listeners = [];
+let cur = null, timers = [], lastHeard = 0;
 const $ = id => document.getElementById(id);
-const chips = ["click the blue button","click the red button no the green one","click red then blue then green","click the yellow button"];
-chips.forEach(c => { const b = document.createElement("button"); b.textContent = c; b.onclick = () => { $("cmd").value = c; sayText(c); }; $("chips").appendChild(b); });
-$("go").onclick = () => { sayText($("cmd").value); };
-$("cmd").addEventListener("keydown", e => { if (e.key === "Enter") sayText($("cmd").value); });
-$("mic").onclick = e => toggleMic(e.currentTarget);
-$("alert").onclick = () => panels.forEach(p => p.desk.spawnPopup());
-$("moving").onchange = e => panels.forEach(p => p.desk.setMoving(e.target.checked));
-$("standing").onchange = e => panels.forEach(p => p.agent.setStanding(e.target.checked));
-let autoT = null;
-$("autoalert").onchange = e => { clearTimeout(autoT); if (e.target.checked){ const f = () => { panels.forEach(p => p.desk.spawnPopup()); autoT = setTimeout(f, 3000 + Math.random()*3000); }; autoT = setTimeout(f, 1500); } };
-function bindSlider(id, key, lab, fmt){ const el = $(id); const upd = () => { P[key] = +el.value; $(lab).textContent = fmt(+el.value); }; el.oninput = upd; upd(); }
-bindSlider("rtt","rtt","vRtt",v => v+" ms"); bindSlider("up","upload","vUp",v => v+" ms"); bindSlider("tps","tps","vTps",v => v+" tok/s"); bindSlider("pre","prefill","vPre",v => v+" tok/s");
+function emit(kind, text) {
+  for (const l of listeners) l({kind, text});
+  if (kind !== "commit") { lastHeard = now(); $("said").innerHTML = `<b>you:</b> “${esc(text)}” <span>${kind === "final" ? "· final transcript" : "· streaming"}</span>`; }
+}
+function begin(text) {
+  const w = words(text), isAnswer = !!(panels[0].agent.pending || panels[1].agent.pending) || (w.length <= 3 && w.some(x => YES.has(x) || NO.has(x) || STOPW.has(x)));
+  if (isAnswer) { if (w.some(x => YES.has(x))) panels.forEach(p => p.askRef = now()); return null; }
+  cur = {id: Math.random(), text, t0: now()}; panels.forEach(p => p.start(cur)); $("banner").textContent = "Racing…"; return cur;
+}
+function say(text) {
+  text = text.trim(); if (!text) return;
+  const w = text.split(/\s+/); timers.forEach(clearTimeout); timers = [];
+  const c = begin(text), pauses = {};
+  w.forEach((x, i) => { if (i > 0 && CORR.has(x.toLowerCase().replace(/[^a-z]/g, ""))) pauses[i - 1] = 200; });
+  let t = 0; const sp = [];
+  w.forEach((x, i) => { t += SPEECH.wordDur; sp.push(x); const s = sp.join(" ");
+    timers.push(setTimeout(() => emit("partial", s), t + SPEECH.sttLag));
+    if (i < w.length - 1 && (pauses[i] || 0) >= SPEECH.vadGap) timers.push(setTimeout(() => emit("commit", s), t + SPEECH.vadGap));
+    if (i < w.length - 1) t += pauses[i] || 0; });
+  const end = t;
+  timers.push(setTimeout(() => { if (c) panels.forEach(p => p.ended(c, now() - SPEECH.sttLag)); }, end + SPEECH.sttLag));
+  timers.push(setTimeout(() => emit("commit", text), end + SPEECH.vadGap));
+  timers.push(setTimeout(() => emit("final", text), end + SPEECH.endpoint + SPEECH.finalProc));
+}
+let rec = null, micOn = false, micCommit = null;
+function note(msg) { $("said").innerHTML = `<span style="color:var(--bad)">${esc(msg)}</span>`; }
+function mic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return note("No speech recognition in this browser. Use Chrome or Edge, or type.");
+  if (micOn) { rec && rec.stop(); return; }
+  rec = new SR(); rec.interimResults = true; rec.continuous = false; rec.lang = "en-US";
+  let c = null, last = "", lastT = 0;
+  rec.onstart = () => { micOn = true; $("mic").classList.add("on"); $("mic").textContent = "Listening"; };
+  rec.onresult = e => { let txt = ""; for (const r of e.results) txt += r[0].transcript; txt = txt.trim(); if (!txt) return;
+    if (!c) c = begin(txt) || {skip: true};
+    if (txt !== last) { last = txt; lastT = now(); if (!c.skip) c.text = txt; emit("partial", txt); clearTimeout(micCommit); micCommit = setTimeout(() => emit("commit", txt), 500); }
+    if (e.results[e.results.length - 1].isFinal) { if (!c.skip) panels.forEach(p => p.ended(c, lastT)); emit("final", txt); } };
+  const off = () => { micOn = false; $("mic").classList.remove("on"); $("mic").textContent = "Mic"; };
+  rec.onend = off;
+  rec.onerror = e => { off(); if (/not-allowed|service-not-allowed/.test(e.error)) note("The microphone is blocked here. Allow it, or open the GitHub Pages version in Chrome. Typing works everywhere."); else if (e.error !== "no-speech" && e.error !== "aborted") note("Microphone: " + e.error); };
+  try { rec.start(); } catch (err) { note("The microphone isn't available here. Typing works everywhere."); }
+}
 
-/* the same scripted session as demo.py in the repo */
+/* ================================================================== panels */
+class Panel {
+  constructor(root, title, tag, kind) {
+    this.kind = kind; this.desk = new Desktop(7);
+    root.innerHTML = `<div class="ph"><div><h2>${title}</h2><small>${tag}</small></div><div class="lat" data-r="lat">–<small>waiting for a command</small></div></div>
+      <div class="screen"><canvas width="${W}" height="${H}" aria-label="${title} screen"></canvas>
+      <div class="ask" data-r="ask"><span>Rollback is destructive. Go ahead?</span><button class="btn go" data-r="yes">Yes</button><button class="btn" data-r="no">No</button></div></div>
+      <canvas class="trace" width="${W}" height="112" aria-label="${title} loop trace"></canvas>
+      <div class="stats" data-r="stats"></div><ul class="log" data-r="log"></ul>`;
+    const q = k => root.querySelector(`[data-r="${k}"]`);
+    [this.cv, this.tv] = root.querySelectorAll("canvas"); this.g = this.cv.getContext("2d"); this.tg = this.tv.getContext("2d");
+    this.lat = q("lat"); this.ask = q("ask"); this.statsEl = q("stats"); this.logEl = q("log");
+    this.agent = kind === "seq" ? new SequentialAgent(this.desk) : new PipelinedAgent(this.desk);
+    this.desk.subs.push(fr => this.agent.onFrame(fr)); listeners.push(ev => this.agent.onSpeech(ev));
+    this.desk.onClick = (hit, t) => this.clicked(hit, t);
+    this.agent.askUI = p => { this.ask.classList.toggle("show", !!p); if (p) this.log("amb", "asking: Rollback is destructive. Go ahead?"); };
+    this.agent.onAnswer = ok => { if (ok || !this.c || this.res) return; this.log("amb", "answer was no: not clicking"); this.res = {ok: false, cancel: true}; this.setLat("–", "cancelled: you said no", ""); judge(); };
+    q("yes").onclick = () => { this.askRef = now(); this.agent.confirm(true); };
+    q("no").onclick = () => this.agent.confirm(false);
+    this.c = null; this.res = null; this.askRef = null; this.lastLat = "";
+  }
+  start(c) { this.c = c; this.got = new Set(); this.res = null; this.end = null; this.askRef = null; this.want = parseIntent(c.text); this.setLat("…", "listening", ""); }
+  ended(c, t) { if (this.c === c) { this.end = t; this.want = parseIntent(c.text); } }
+  setLat(v, sub, cls) { const k = v + "|" + sub + "|" + cls; if (k === this.lastLat) return; this.lastLat = k; this.lat.className = "lat " + cls; this.lat.innerHTML = `${esc(v)}<small>${esc(sub)}</small>`; }
+  log(cls, msg) { const li = document.createElement("li"); li.className = cls; li.textContent = msg; this.logEl.prepend(li); while (this.logEl.children.length > 40) this.logEl.lastChild.remove(); }
+  clicked(hit, t) {
+    const name = hit ? (LABEL[hit] || (hit === "popup_ok" ? "OK" : hit)) : "empty space";
+    if (hit === "popup_ok") { const p = this.desk.popLog[this.desk.popLog.length - 1]; const ms = p && p.tVis ? t - p.tVis : 0;
+      this.log("ok", `alert dismissed ${ms.toFixed(0)} ms after it appeared`); if (!this.c || this.res) this.setLat(`${ms.toFixed(0)} ms`, "alert dismissed", "ok"); return; }
+    if (!this.c) { this.log("", `clicked ${name}`); return; }
+    if (hit && this.want.includes(hit) && !this.got.has(hit)) {
+      this.got.add(hit); const viaYes = hit === "rollback" && this.askRef, ref = viaYes ? this.askRef : this.end;
+      const ms = ref ? t - ref : null, after = viaYes ? "after you confirmed" : "after you stopped talking";
+      this.log("ok", `${name} ✓ ${ms === null ? "while you were still talking" : ms.toFixed(0) + " ms " + after}`);
+      if (this.want.every(x => this.got.has(x))) { this.res = {ok: true, ms, t}; this.setLat(ms === null ? "early" : `${ms.toFixed(0)} ms`, after, "ok"); judge(); }
+    } else {
+      this.log("bad", `clicked ${name}${this.want.length ? " ✗ wanted " + this.want.map(x => LABEL[x]).join(", ") : ""}`);
+      if (!this.res) { this.res = {ok: false, t, what: name}; this.setLat("✗", `clicked ${name}`, "bad"); judge(); }
+    }
+  }
+  draw() {
+    this.desk.draw(this.g); const a = this.agent, m = a.model, t = now();
+    if (this.c && !this.res) {
+      if (a.pending) this.setLat("?", "waiting for your yes / no", "wait");
+      else if (a.halted) this.setLat("stopped", a.busy() ? "but its model call is still running" : "nothing left running", a.busy() ? "bad" : "");
+      else if (this.end) this.setLat(`${(t - this.end).toFixed(0)} ms`, "still working", "wait");
+    }
+    a.trim(); this.trace(t);
+    const pipe = this.kind === "pipe", st = a.st || {};
+    const cells = [[m.calls, "model calls"], ["$" + m.cost().toFixed(4), "spent"], [pipe ? a.dropped : 0, "frames dropped on purpose"],
+      [m.cancelled, "streams cancelled"], [pipe ? st.stale + st.stopDrops : "–", "stale actions voided"], [pipe ? st.reaimed : "–", "clicks re-aimed"]];
+    const html = cells.map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+    if (html !== this.lastStats) { this.lastStats = html; this.statsEl.innerHTML = html; }
+  }
+  trace(t) {
+    const g = this.tg, x0 = 70, span = 6000, w = W - x0 - 8, X = tt => x0 + (tt - (t - span)) / span * w, a = this.agent;
+    g.clearRect(0, 0, W, 112); g.font = "11px JetBrains Mono,monospace"; g.textBaseline = "middle"; g.textAlign = "left";
+    ["observe", "listen", "infer", "execute"].forEach((n, i) => { const y = 14 + i * 26; g.fillStyle = "#9aa1ad"; g.fillText(n, 8, y);
+      g.strokeStyle = "#232730"; g.beginPath(); g.moveTo(x0, y + 11); g.lineTo(W - 8, y + 11); g.stroke(); });
+    for (const f of a.tr.frames) { if (f.t < t - span) continue; g.fillStyle = f.used ? "#ff6b3d" : "#3a404c"; g.fillRect(X(f.t), f.used ? 4 : 8, f.used ? 2.5 : 1, f.used ? 20 : 12); }
+    for (const e of a.tr.listen) { if (e.t < t - span) continue; g.fillStyle = e.dim ? "#4b6aa8" : "#7aa2ff"; g.fillRect(X(e.t) - 1, 32, 3, 16); }
+    for (const s of a.tr.infer) { const x1 = X(Math.max(s.t, t - span)), x2 = X(s.t1 || t); if (x2 < x0) continue;
+      g.fillStyle = s.cut ? "#ff5a52" : "#f5b041"; g.globalAlpha = s.t1 ? 1 : .75; g.fillRect(x1, 58, Math.max(2, x2 - x1), 16); g.globalAlpha = 1; }
+    for (const e of a.tr.exec) { if (e.t < t - span) continue; g.fillStyle = "#3ecf8e"; g.beginPath(); g.arc(X(e.t), 92, 5, 0, 7); g.fill(); }
+    g.fillStyle = "#6b7280"; g.textAlign = "right"; g.fillText("now", W - 8, 106); g.textAlign = "left"; g.fillText("−6 s", x0, 106);
+  }
+}
+
+/* ================================================================== race verdict */
+function judge() {
+  const [A, B] = panels.map(p => p.res);
+  if (!A || !B) { if (B && B.ok && !A) $("banner").textContent = "SkyDrive is done. The textbook loop is still working…"; return; }
+  if (A.cancel || B.cancel) { if (A.cancel && B.cancel) $("banner").textContent = "You said no, so neither agent clicked Rollback."; return; }
+  if (A.ok && B.ok && A.ms < 60 && B.ms < 60) { $("banner").textContent = "Both clicked the moment you confirmed: the work was already done while they waited for you."; return; }
+  if (A.ok && B.ok && A.ms > 0 && B.ms > 0) $("banner").innerHTML = `SkyDrive finished <b>${((A.ms - B.ms) / 1000).toFixed(2)} s</b> earlier: <b>${(B.ms / 1000).toFixed(2)} s</b> vs <b>${(A.ms / 1000).toFixed(2)} s</b> <span class="x">${(A.ms / B.ms).toFixed(1)}×</span>`;
+  else if (B.ok && !A.ok) $("banner").innerHTML = `SkyDrive got it right. The textbook loop clicked <b>${esc(A.what)}</b>: its coordinates were stale by the time it acted.`;
+  else if (!B.ok && A.ok) $("banner").innerHTML = `This time the textbook loop won. SkyDrive clicked <b>${esc(B.what)}</b>.`;
+  else if (A.ok && B.ok) $("banner").textContent = "Both got it right.";
+  else $("banner").textContent = "Both missed this one.";
+}
+
+/* ================================================================== wiring */
+const panels = [new Panel($("pA"), "Textbook loop", "screenshot → upload → model thinks out loud → act", "seq"),
+                new Panel($("pB"), "SkyDrive pipeline", "observe · listen · infer · execute, all at once", "pipe")];
+setInterval(() => { panels.forEach(p => p.desk.step()); panels.forEach(p => p.desk.tick()); }, 1000 / 30);
+function status() {
+  const a = panels[1].agent, t = now(); let c = "", s = "Idle";
+  if (a.halted) { c = "stop"; s = "Stopped"; } else if (a.pending) { c = "ask"; s = "Waiting for you"; }
+  else if (t - lastHeard < 700) { c = "listen"; s = "Listening"; } else if (a.inflight && !a.inflight.done) { c = "think"; s = "Thinking"; }
+  else if (t - a.lastExec < 400) { c = "act"; s = "Acting"; } else if (a.standing) { s = "Watching"; }
+  const dot = "dot " + c; if ($("dot").className !== dot) $("dot").className = dot; if ($("stateTxt").textContent !== s) $("stateTxt").textContent = s;
+}
+(function loop() { panels.forEach(p => p.draw()); status(); requestAnimationFrame(loop); })();
+const presets = ["open the logs for me", "restart, no wait, scale up the service", "deploy then backup then logs", "rollback this release", "stop"];
+presets.forEach(p => { const b = document.createElement("button"); b.className = "chip"; b.textContent = p; b.onclick = () => { $("cmd").value = p; say(p); }; $("chips").appendChild(b); });
+$("go").onclick = () => say($("cmd").value);
+$("cmd").addEventListener("keydown", e => { if (e.key === "Enter") say($("cmd").value); });
+$("mic").onclick = mic;
+const stopAll = () => { panels.forEach(p => { p.agent.stop(); p.log("bad", "STOP pressed"); });
+  $("banner").textContent = "Stopped. SkyDrive cancelled its model call at once. The textbook loop is blocked on its request, so it pays for the answer and throws it away. Give a new command to carry on."; };
+$("stop").onclick = stopAll;
+addEventListener("keydown", e => { if (e.key === "Escape") stopAll(); });
+$("moving").onchange = e => panels.forEach(p => p.desk.setMoving(e.target.checked));
+$("standing").onchange = e => panels.forEach(p => p.agent.standing = e.target.checked);
+$("confirmOn").onchange = e => settings.confirm = e.target.checked;
+$("hudOn").onchange = e => settings.hud = e.target.checked;
+$("hudHidden").onchange = e => settings.hudHidden = e.target.checked;
+let autoT = null;
+$("autoalert").onchange = e => { clearTimeout(autoT); if (e.target.checked) { const f = () => { panels.forEach(p => p.desk.spawnPopup()); autoT = setTimeout(f, 3000 + Math.random() * 3000); }; autoT = setTimeout(f, 1200); } };
+[["rtt", "rtt", "vRtt", v => v + " ms"], ["up", "upload", "vUp", v => v + " ms"], ["tps", "tps", "vTps", v => v + " tok/s"], ["pre", "prefill", "vPre", v => v + " tok/s"]]
+  .forEach(([id, k, lab, f]) => { const el = $(id), u = () => { P[k] = +el.value; $(lab).textContent = f(+el.value); }; el.addEventListener("input", u); u(); });
 $("script").onclick = () => {
-  $("moving").checked = false; $("standing").checked = true; $("moving").onchange({target:$("moving")}); $("standing").onchange({target:$("standing")});
-  panels.forEach(p => p.desk.reshuffle());
-  const at = (ms, f) => setTimeout(f, ms);
-  at(300, () => { $("cmd").value = "click the blue button"; sayText("click the blue button"); });
-  at(4500, () => { $("cmd").value = "click the red button no the green one"; sayText("click the red button no the green one"); });
-  at(9500, () => panels.forEach(p => p.desk.spawnPopup()));
-  at(12500, () => { $("moving").checked = true; $("moving").onchange({target:$("moving")}); });
-  at(13100, () => { $("cmd").value = "click the yellow button"; sayText("click the yellow button"); });
+  const set = (id, v) => { $(id).checked = v; $(id).dispatchEvent(new Event("change")); };
+  set("moving", false); set("standing", true); set("confirmOn", true); panels.forEach(p => p.desk.reshuffle());
+  const at = (ms, f) => setTimeout(f, ms), cmd = s => { $("cmd").value = s; say(s); };
+  at(200, () => cmd("open the logs for me"));
+  at(4500, () => cmd("restart, no wait, scale up the service"));
+  at(9200, () => panels.forEach(p => p.desk.spawnPopup()));
+  at(12000, () => set("moving", true));
+  at(12500, () => cmd("deploy it now"));
+  at(17000, () => set("moving", false));
 };
-window.__sky = {panels, sayText, P, SPEECH};   // for tests
+const WF = [["Textbook loop", 2530], ["+ four concurrent loops", 2497], ["+ warm connection", 2353], ["+ prompt caching", 2134], ["+ frames pre-streamed", 1899], ["+ actions only, no narration", 1188], ["+ execute as commands stream", 1184], ["+ think on partial speech", 317]];
+$("wf").innerHTML = WF.map(([n, v], i) => `<div class="brow"><span>${n}</span><div class="btrack"><div class="bfill ${i ? "" : "base"}" style="width:${(v / 2530 * 100).toFixed(1)}%">${v.toLocaleString()} ms</div></div></div>`).join("");
+window.__sky = {panels, say, P, settings, stopAll};
+}
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
