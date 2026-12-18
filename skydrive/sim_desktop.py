@@ -71,6 +71,7 @@ class Desktop:
         self.rng = random.Random(seed)
         self.overlay_text: str | None = None
         self.overlay_phase = 0
+        self.pressed: dict[str, float] = {}     # buttons show a pressed state for a moment after a click
         self.capture_excludes_overlay = capture_excludes_overlay
         self.motion, self.fps = motion, fps
         self.sprites = {c: _sprite(c, i) for i, c in enumerate(COLORS)}
@@ -137,7 +138,10 @@ class Desktop:
         img = self.bg.copy()
         for e in self.els.values():
             x, y = int(e.x), int(e.y)
-            img[y:y + BH, x:x + BW] = self.sprites[e.id]
+            sp = self.sprites[e.id]
+            if now() - self.pressed.get(e.id, -1e9) < 0.35:
+                sp = 255 - sp                       # pressed: inverted, like a real button's active state
+            img[y:y + BH, x:x + BW] = sp
         if self.popup:
             x, y = self.popup["x"], self.popup["y"]
             img[y:y + PH, x:x + PW] = self.popup_img
@@ -175,6 +179,8 @@ class Desktop:
             for e in self.els.values():
                 if e.x <= x < e.x + BW and e.y <= y < e.y + BH:
                     hit = e.id
+        if hit in self.els:
+            self.pressed[hit] = t
         self.clicks.append((t, int(x), int(y), hit))
         return hit
 

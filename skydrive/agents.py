@@ -121,6 +121,9 @@ class Flags:
     heartbeat: float = 20.0     # standing watch safety net (seconds)
     watch_backoff: float = 2.0  # max gap between watch-only calls while the screen keeps changing for nothing
     max_age: float = 2.5        # drop actions computed from frames older than this
+    verify: bool = True         # after each click, check the screen shows it worked; otherwise re-plan and retry
+    max_retries: int = 2
+    verify_window: float = 0.35
 
     @classmethod
     def none(cls) -> "Flags":
@@ -147,6 +150,8 @@ class PipelinedAgent:
         self.hud, self.mask_overlay = hud, mask_overlay
         self.halted = False
         self._executing = False
+        self.done_targets: dict = {}            # epoch -> targets whose click was confirmed (or is being checked)
+        self.retries: Counter = Counter()
         self.latest = LatestSlot()
         self.intent = IntentTracker()
         self.actions: asyncio.Queue[Action] = asyncio.Queue()
@@ -365,6 +370,51 @@ class PipelinedAgent:
             self.watch_gap = 0.0 if found else min(max(0.25, self.watch_gap * 2), self.f.watch_backoff)
 
     # ------------------------------------------------------------------ execute
+    # ------------------------------------------------------------------ verify
+    @staticmethod
+    def _patch(img, x, y, pw: int = 80, ph: int = 34):
+        H, W = img.shape[:2]
+        x0 = int(min(max(0, x - pw // 2), W - pw))
+        y0 = int(min(max(0, y - ph // 2), H - ph))
+        tpl = img[y0:y0 + ph, x0:x0 + pw]
+        return tpl.copy() if tpl.std() >= 3 else None
+
+    @staticmethod
+    def _effect_seen(img, x, y, tpl, target, r: int = 30) -> bool:
+        """Did the click visibly do what we wanted? A pressed button shows its inverted look; a dismissed
+        dialog is simply gone from where we clicked."""
+        import cv2
+        import numpy as np
+        ph, pw = tpl.shape
+        H, W = img.shape[:2]
+        x0, y0 = int(max(0, x - pw // 2 - r)), int(max(0, y - ph // 2 - r))
+        win = img[y0:min(H, y0 + ph + 2 * r), x0:min(W, x0 + pw + 2 * r)]
+        if win.shape[0] < ph or win.shape[1] < pw:
+            return False
+        if target == "popup_ok":
+            return float(np.nan_to_num(cv2.matchTemplate(win, tpl, cv2.TM_CCOEFF_NORMED)).max()) < 0.6
+        return float(np.nan_to_num(cv2.matchTemplate(win, 255 - tpl, cv2.TM_CCOEFF_NORMED)).max()) >= 0.7
+
+    async def _verify(self, a: Action, x, y, tpl, t_click) -> None:
+        tgt, deadline = a.cmd.get("target"), t_click + self.f.verify_window
+        while now() < deadline:
+            await asyncio.sleep(1 / 30)
+            fr = self.latest.peek()
+            if fr is not None and fr.t > t_click and self._effect_seen(fr.img, x, y, tpl, tgt):
+                self.st["verified"] += 1
+                return
+        self.st["verify_failed"] += 1
+        if self.halted or (a.epoch is not None and a.epoch != self.intent.epoch):
+            return
+        self.done_targets.get(a.epoch, set()).discard(tgt)
+        key = (a.epoch, tgt)
+        if self.retries[key] >= self.f.max_retries:
+            self.st["gave_up"] += 1
+            return
+        self.retries[key] += 1
+        self.st["retries"] += 1
+        self._reinfer(a)
+
     def _reinfer(self, a: Action) -> None:
         if a.epoch is None:
             self.watch_dirty = True
@@ -423,5 +473,15 @@ class PipelinedAgent:
             if self.halted:                                 # stop can land while we were grounding
                 self.st["dropped_on_stop"] += 1
                 continue
+            tgt = a.cmd.get("target")
+            done = self.done_targets.setdefault(a.epoch, set())
+            if tgt in done:                                 # a retry re-plans everything: never redo a confirmed step
+                self.st["skipped_already_done"] += 1
+                continue
+            tpl = self._patch(a.frame.img, a.cmd["x"], a.cmd["y"])
+            t_click = now()
             self.desktop.click(x, y)
             self.st["clicks"] += 1
+            done.add(tgt)
+            if self.f.verify and tpl is not None:
+                asyncio.create_task(self._verify(a, x, y, tpl, t_click))

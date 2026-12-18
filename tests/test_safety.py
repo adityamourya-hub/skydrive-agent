@@ -96,3 +96,21 @@ def test_masking_hides_overlay_changes_from_the_change_gate():
     d.set_overlay("/ watching   1.1s")
     t2 = a._thumb(d.render())
     assert np.array_equal(t1, t2)
+
+
+def test_a_missed_click_is_noticed_and_retried():
+    async def run():
+        desk, model, agent, tasks = await _agent()
+        real_click, calls = desk.click, []
+
+        def flaky_click(x, y):                       # the first click "slips" into empty space
+            calls.append((x, y))
+            return real_click(5, 350) if len(calls) == 1 else real_click(x, y)
+        desk.click = flaky_click
+        await speak(["click", "the", "blue", "button", "please"], [agent.on_speech], SpeechProfile())
+        await asyncio.sleep(1.5)
+        hits = [c[3] for c in desk.clicks]
+        assert hits[0] is None and hits[-1] == "blue" and hits.count("blue") == 1
+        assert agent.st["verify_failed"] >= 1 and agent.st["retries"] >= 1
+        await _done(tasks)
+    asyncio.run(run())
