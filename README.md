@@ -6,7 +6,7 @@
 
 *Same model, same script, same screen. Left: the textbook loop. Right: this repo. ([MP4](demo/skydrive_demo.mp4))*
 
-### ▶ [Try it in your browser](https://adityamourya-hub.github.io/skydrive-agent/), nothing to install
+### ▶ [Try it in your browser](https://raw.githack.com/adityamourya-hub/skydrive-agent/gh-pages/index.html), nothing to install
 
 Type or **speak** a command ("click the red button… no, the green one"), make the UI move, spawn alerts, and change the model's speed with sliders. Both agents race live, side by side, with the same model. The page is a JavaScript port of the Python agents in [`docs/index.html`](docs/index.html).
 
