@@ -132,7 +132,13 @@ It burns 10× the calls, and it reacts 3× slower to the real alert because the 
 
 *Credit:* the ideas for an instant physical stop, a local confirm gate and keeping the agent's HUD out of capture come from [DeskDive](https://github.com/lymvista/DeskDive). The implementation here is my own.
 
-## 7. Where the target word sits in the sentence matters
+## 7. Checking each click worked (and where that falls short)
+
+After every click the agent now looks at the next frames. Did the button it meant to press show its pressed state, or did the dialog disappear? If not, it un-marks that step, re-plans on the newest frame and retries (at most twice). Steps already confirmed are never repeated. A test forces the first click to slip into empty space: the agent notices and retries onto the right button, which gets exactly one click.
+
+On the moving-UI benchmark it changed nothing: 9/12 with or without it, and 0 retries were needed. The three failures weren't slips. In two of them another button was already overlapping the target *in the screenshot the model was given*, so the remembered patch was mostly the wrong button, and the check happily "confirmed" it. Pixels can't catch a mistake that was already in the model's view. That needs a check on meaning, such as an accessibility-tree element ID or a cheap "did the Logs page open?" question to the model. That's the next thing I'd build.
+
+## 8. Where the target word sits in the sentence matters
 
 Speculation can only start once the word that names the target has been heard. "Open the logs for me" clicks in **244 ms** because the model starts while "for me" is still being said. "Open the logs" takes **~600 ms**, because the target is the last word, so there's nothing left to hide the inference behind. The pipeline still wins (the textbook loop takes 2.5–3 s either way), but the speedup depends on how people phrase things. That's an argument for keeping the model warm on *partial* intent ("open the…") and not just complete targets.
 
@@ -157,5 +163,5 @@ The screen, speech recogniser and model are simulated (`skydrive/config.py` has 
 1. Try a two-tier model split: a tiny fast "decision" model for yes/no judgments (is that an alert? is the target still there?) and the big model only for planning. [freefall](https://github.com/walidboulanouar/freefall) takes this approach.
 2. Extend speculation instead of restarting it. "Click A then B" currently re-runs inference when "B" arrives. Keeping the A-part would make multi-step commands as cheap as single ones (right now they cost 36% more).
 3. Make the commit window adaptive to the speaker, and mark actions as reversible or not.
-4. Ground on accessibility-tree element IDs and use pixels only as the fallback.
+4. Ground and verify on accessibility-tree element IDs, with pixels only as the fallback (section 7 shows why).
 5. A content-aware change gate (section 4).

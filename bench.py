@@ -52,7 +52,7 @@ def u_multi(rng):
 
 
 # ---------------------------------------------------------------------------- runners
-async def run_voice(name, factory, utter, trials, motion="static", seed=1, transport="local"):
+async def run_voice(name, factory, utter, trials, motion="static", seed=1, transport="local", scoring="strict"):
     desk, model = Desktop(seed=seed, motion=motion), SimVLM(seed=seed)
     link = None
     if transport == "webrtc":
@@ -81,18 +81,22 @@ async def run_voice(name, factory, utter, trials, motion="static", seed=1, trans
         deadline = t_end + 5.0
         while now() < deadline:
             hits = [c[3] for c in desk.clicks[n0:]]
-            if hits[:len(expected)] == expected or len(hits) >= len(expected) + 2:
+            if scoring == "eventual":                     # misses into empty space are allowed; did it get there?
+                if [h for h in hits if h in expected] == expected:
+                    break
+            elif hits[:len(expected)] == expected or len(hits) >= len(expected) + 2:
                 break
             await asyncio.sleep(0.005)
         await asyncio.sleep(0.4)                          # catch late stray clicks
         clicks = desk.clicks[n0:]
         hits = [c[3] for c in clicks]
-        ok = hits == expected
+        ok = hits == expected if scoring == "strict" else [h for h in hits if h in expected] == expected
         good = [c for c in clicks if c[3] in expected]
         rows.append(dict(ok=ok, hits=hits, expected=expected,
                          first=(good[0][0] - t_end) if ok else None,
                          done=(good[-1][0] - t_end) if ok else None,
-                         wrong=sum(h not in expected for h in hits)))
+                         wrong=sum(h is not None and h not in expected for h in hits) if scoring == "eventual"
+                         else sum(h not in expected for h in hits), missed=sum(h is None for h in hits)))
     for t in tasks:
         t.cancel()
     await asyncio.gather(*tasks, return_exceptions=True)
@@ -394,6 +398,18 @@ async def suite_safety(trials):
     return out
 
 
+async def suite_verify(trials):
+    """Moving UI: does checking each click and retrying get the agent to the right button in the end?"""
+    out = {"verify": []}
+    for name, kind, fl in [("Traditional loop", "seq", None),
+                           ("Pipeline, no check after clicking", "pipe", Flags(verify=False)),
+                           ("Pipeline, checks each click and retries", "pipe", Flags())]:
+        r = await run_voice(name, make(kind, fl), u_single, trials, motion="moving", seed=21, scoring="eventual")
+        out["verify"].append(r)
+        print("verify", summ(r), r["agent"].get("retries", 0), "retries")
+    return out
+
+
 # ---------------------------------------------------------------------------- reporting
 def pct(xs, q):
     return float(np.percentile(xs, q) * 1000) if xs else float("nan")
@@ -468,6 +484,16 @@ def report():
             rx = [x for x in r["react"] if x is not None]
             md.append(f"| {r['name']} | {pct(rx, 50):.0f} | {pct(rx, 95):.0f} | {len(rx)}/{len(r['react'])} | "
                       f"{r['idle_calls_per_min']:.1f} | {r['idle_usd_per_hour']:.3f} | {r['busy_calls_per_min']:.1f} |")
+        md += [""]
+    if "verify" in data:
+        md += ["## Checking each click worked, and retrying if not (moving UI)", "",
+               "| Agent | Reached the right button | Clicked a wrong button | Clicks into empty space | Retries | p50 ms to the right click |",
+               "|---|---:|---:|---:|---:|---:|"]
+        for r in data["verify"]:
+            n = len(r["rows"])
+            lat = [x["done"] for x in r["rows"] if x["ok"]]
+            md.append(f"| {r['name']} | {sum(x['ok'] for x in r['rows'])}/{n} | {sum(x['wrong'] for x in r['rows'])} | "
+                      f"{sum(x.get('missed', 0) for x in r['rows'])} | {r['agent'].get('retries', 0)} | {pct(lat, 50):.0f} |")
         md += [""]
     if "stop" in data:
         for extra in data.get("stop_inflight", []):
@@ -554,7 +580,7 @@ def chart(data):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--suite", choices=["waterfall", "scenarios", "watch", "webrtc", "safety", "stopflight", "overlay"])
+    ap.add_argument("--suite", choices=["waterfall", "scenarios", "watch", "webrtc", "safety", "stopflight", "overlay", "verify"])
     ap.add_argument("--trials", type=int, default=12)
     ap.add_argument("--report", action="store_true")
     a = ap.parse_args()
@@ -562,7 +588,7 @@ if __name__ == "__main__":
     if a.suite:
         fn = {"waterfall": suite_waterfall, "scenarios": suite_scenarios, "watch": suite_watch,
               "webrtc": suite_webrtc, "safety": suite_safety, "stopflight": suite_stopflight,
-              "overlay": suite_overlay}[a.suite]
+              "overlay": suite_overlay, "verify": suite_verify}[a.suite]
         res = asyncio.run(fn(a.trials))
         (OUT / f"raw_{a.suite}.json").write_text(json.dumps(res, indent=1))
     if a.report:

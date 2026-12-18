@@ -80,6 +80,14 @@ Frames delivered: 3400/3400 (every frame's barcode decoded correctly).
 | Pipeline, change gate without backoff | 590 | 691 | 8/8 | 204.0 | 5.807 | 189.8 |
 | Pipeline (full, adaptive backoff) | 1170 | 2274 | 8/8 | 30.0 | 0.855 | 89.4 |
 
+## Checking each click worked, and retrying if not (moving UI)
+
+| Agent | Reached the right button | Clicked a wrong button | Clicks into empty space | Retries | p50 ms to the right click |
+|---|---:|---:|---:|---:|---:|
+| Traditional loop | 1/12 | 0 | 11 | 0 | 2582 |
+| Pipeline, no check after clicking | 9/12 | 2 | 0 | 0 | 332 |
+| Pipeline, checks each click and retries | 9/12 | 2 | 0 | 0 | 334 |
+
 ## Emergency stop
 
 | Agent | When Stop is pressed | Unwanted clicks after Stop | Time until fully idle p50 / max ms | Tokens generated after Stop |

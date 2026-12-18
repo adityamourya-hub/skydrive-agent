@@ -1,0 +1,532 @@
+{
+ "verify": [
+  {
+   "name": "Traditional loop",
+   "rows": [
+    {
+     "ok": false,
+     "hits": [
+      null
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 0,
+     "missed": 1
+    },
+    {
+     "ok": false,
+     "hits": [
+      null
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 0,
+     "missed": 1
+    },
+    {
+     "ok": false,
+     "hits": [
+      null
+     ],
+     "expected": [
+      "orange"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 0,
+     "missed": 1
+    },
+    {
+     "ok": false,
+     "hits": [
+      null
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 0,
+     "missed": 1
+    },
+    {
+     "ok": false,
+     "hits": [
+      null
+     ],
+     "expected": [
+      "orange"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 0,
+     "missed": 1
+    },
+    {
+     "ok": false,
+     "hits": [
+      null
+     ],
+     "expected": [
+      "green"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 0,
+     "missed": 1
+    },
+    {
+     "ok": false,
+     "hits": [
+      null
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 0,
+     "missed": 1
+    },
+    {
+     "ok": false,
+     "hits": [
+      null
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 0,
+     "missed": 1
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 2.581854106999998,
+     "done": 2.581854106999998,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": false,
+     "hits": [
+      null
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 0,
+     "missed": 1
+    },
+    {
+     "ok": false,
+     "hits": [
+      null
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 0,
+     "missed": 1
+    },
+    {
+     "ok": false,
+     "hits": [
+      null
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 0,
+     "missed": 1
+    }
+   ],
+   "model": {
+    "requests": 12,
+    "cancelled": 0,
+    "in_tokens": 27540,
+    "cached_tokens": 0,
+    "out_tokens": 955
+   },
+   "cost": 0.012544,
+   "transport": null,
+   "agent": {
+    "frames": 2308,
+    "inferences": 12
+   },
+   "frames_dropped": null
+  },
+  {
+   "name": "Pipeline, no check after clicking",
+   "rows": [
+    {
+     "ok": false,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 1,
+     "missed": 0
+    },
+    {
+     "ok": false,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 1,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "orange"
+     ],
+     "first": 0.3161316910000096,
+     "done": 0.3161316910000096,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 0.3250315620000208,
+     "done": 0.3250315620000208,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "orange"
+     ],
+     "first": 0.3197366240000008,
+     "done": 0.3197366240000008,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "green"
+     ],
+     "expected": [
+      "green"
+     ],
+     "first": 0.3315721959999962,
+     "done": 0.3315721959999962,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": false,
+     "hits": [],
+     "expected": [
+      "yellow"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 0.3614104970000085,
+     "done": 0.3614104970000085,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 0.30536396100001184,
+     "done": 0.30536396100001184,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 0.35186406699997974,
+     "done": 0.35186406699997974,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 1.4393999440000016,
+     "done": 1.4393999440000016,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 0.3480294680000213,
+     "done": 0.3480294680000213,
+     "wrong": 0,
+     "missed": 0
+    }
+   ],
+   "model": {
+    "requests": 15,
+    "cancelled": 0,
+    "in_tokens": 13425,
+    "cached_tokens": 21000,
+    "out_tokens": 187
+   },
+   "cost": 0.0077691999999999995,
+   "transport": null,
+   "agent": {
+    "frames": 1268,
+    "inferences": 15,
+    "ground_relocated": 11,
+    "clicks": 11,
+    "dropped_target_lost": 4
+   },
+   "frames_dropped": 1240
+  },
+  {
+   "name": "Pipeline, checks each click and retries",
+   "rows": [
+    {
+     "ok": false,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 1,
+     "missed": 0
+    },
+    {
+     "ok": false,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 1,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "orange"
+     ],
+     "first": 0.312495274000014,
+     "done": 0.312495274000014,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 0.32592897899999684,
+     "done": 0.32592897899999684,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "orange"
+     ],
+     "expected": [
+      "orange"
+     ],
+     "first": 0.31910157400000116,
+     "done": 0.31910157400000116,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "green"
+     ],
+     "expected": [
+      "green"
+     ],
+     "first": 0.3337177850000046,
+     "done": 0.3337177850000046,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": false,
+     "hits": [],
+     "expected": [
+      "yellow"
+     ],
+     "first": null,
+     "done": null,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 0.3604442989998802,
+     "done": 0.3604442989998802,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "yellow"
+     ],
+     "expected": [
+      "yellow"
+     ],
+     "first": 0.30031967399992254,
+     "done": 0.30031967399992254,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 0.3494449469999381,
+     "done": 0.3494449469999381,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "blue"
+     ],
+     "expected": [
+      "blue"
+     ],
+     "first": 1.0232867529999226,
+     "done": 1.0232867529999226,
+     "wrong": 0,
+     "missed": 0
+    },
+    {
+     "ok": true,
+     "hits": [
+      "purple"
+     ],
+     "expected": [
+      "purple"
+     ],
+     "first": 0.3423048499998913,
+     "done": 0.3423048499998913,
+     "wrong": 0,
+     "missed": 0
+    }
+   ],
+   "model": {
+    "requests": 14,
+    "cancelled": 0,
+    "in_tokens": 12630,
+    "cached_tokens": 19500,
+    "out_tokens": 175
+   },
+   "cost": 0.007282,
+   "transport": null,
+   "agent": {
+    "frames": 1255,
+    "inferences": 14,
+    "ground_relocated": 11,
+    "clicks": 11,
+    "verified": 11,
+    "dropped_target_lost": 3
+   },
+   "frames_dropped": 1228
+  }
+ ]
+}

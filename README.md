@@ -58,6 +58,8 @@ flowchart LR
 
 **Brakes, as well as speed.** Stop (button, Esc, or saying "stop") cancels the model call and the action queue in about 1 ms. Destructive targets need a spoken or clicked "yes". The agent's own status overlay is kept out of what it captures, because otherwise it reacts to its own spinner and burns 10× the calls. See [FINDINGS §6](FINDINGS.md#6-brakes-stop-confirm-and-not-watching-yourself).
 
+**Did the click work?** After each click the agent checks the next frames for the expected effect (button pressed, dialog gone), and re-plans and retries if it doesn't see one. It catches clicks that slip or do nothing. It can't catch a mistake that was already in the model's view, which is why I'd add accessibility-tree checks next ([FINDINGS §7](FINDINGS.md#7-checking-each-click-worked-and-where-that-falls-short)).
+
 **4. Staying aware without burning money.** No change on screen and nobody talking means no model calls. A standing order like "dismiss any alert" only wakes the model when the pixels meaningfully change. On animated screens, where pixels change constantly, an adaptive backoff stops it from calling the model 200 times a minute.
 
 And from the "you could use" list:
@@ -82,6 +84,7 @@ python bench.py --suite watch           # standing instructions, static + animat
 python bench.py --suite webrtc          # full pipeline over a real WebRTC link (~3 min)
 python bench.py --suite safety          # stop, confirmation, overlay (~6 min)
 python bench.py --suite stopflight      # stop while a model call is running (~1 min)
+python bench.py --suite verify          # post-click check and retry on a moving UI (~2 min)
 python bench.py --report                # -> results/summary.md + results/waterfall.png
 ```
 
