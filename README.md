@@ -6,6 +6,10 @@
 
 *Same model, same script, same screen. Left: the textbook loop. Right: this repo. ([MP4](demo/skydrive_demo.mp4))*
 
+### ▶ [Try it in your browser](https://adityamourya-hub.github.io/skydrive-agent/), nothing to install
+
+Type or **speak** a command ("click the red button… no, the green one"), make the UI move, spawn alerts, and change the model's speed with sliders. Both agents race live, side by side, with the same model. The page is a JavaScript port of the Python agents in [`docs/index.html`](docs/index.html).
+
 This is my answer to the SkyDrive challenge. Build an agent that sees, listens and acts in under a second. Benchmark it against the traditional approach. Don't touch the model.
 
 | | Traditional loop | SkyDrive pipeline |
@@ -97,5 +101,6 @@ skydrive/sim_*.py        simulated desktop, speech and model
 skydrive/real_io.py      adapters for a real screen, mouse and OpenAI streaming model
 bench.py                 all benchmarks + report
 demo.py                  the side-by-side video above
+docs/index.html          the live browser demo (GitHub Pages)
 results/                 raw JSON of every run, summary.md, waterfall.png
 ```

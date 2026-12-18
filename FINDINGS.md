@@ -106,6 +106,10 @@ I ran the full pipeline over a real WebRTC connection (aiortc): screen as a VP8 
 
 The screen, speech recogniser and model are simulated (`skydrive/config.py` has every assumption), so the same experiment runs identically every time and both agents face the exact same model. The model's perception is perfect, so the success rates measure how well the *architecture* handles races, not how accurate a model is. The latency model is in line with fast hosted multimodal APIs, but your provider will differ. Swap in your numbers and rerun. `live.py` + `skydrive/real_io.py` run the same agent against a real screen and the OpenAI API; I haven't benchmarked that path.
 
+## Related work: DeskDive
+
+[DeskDive](https://github.com/lymvista/DeskDive) (lymvista, MIT/Apache-2.0) is a mature open-source Rust take on the same problem. It's worth comparing because it attacks a *different* part of the latency. DeskDive makes the local side very fast: its README reports 5.74 ms p50 1080p capture, a 10.74 ms emergency-stop ack, and 49 ms/step desktop control loops, including local GPU models. This project assumes a remote model with second-scale turns, and hides that latency with concurrency and speculation instead. The two are complementary. Their numbers come from real desktops and different models, so they aren't directly comparable to my simulated ones. I didn't use any of its code. Ideas from it I'd borrow next, with credit: excluding the agent's own HUD from capture frames, an instant physical-takeover stop, and a local confirm gate before destructive actions.
+
 ## If I had another week
 
 1. Run `live.py` against two or three real models and compare simulated vs measured TTFT.
