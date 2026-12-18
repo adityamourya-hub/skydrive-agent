@@ -81,8 +81,6 @@ python bench.py --report                # -> results/summary.md + results/waterf
 
 **On your own machine (experimental).** `live.py` runs the same agent against your real screen and a real OpenAI model, with typed input standing in for the microphone. It needs a display, an API key and permission to move your mouse, so it isn't part of CI and I haven't benchmarked it.
 
-## What's real and what's simulated
-
 To benchmark fairly and repeatably, I simulate three things. **Everything else is real code running on a real clock.**
 
 - **The screen** is a 640×360 desktop rendered at 30 FPS, with buttons that can drift and scroll-jump, and popups.
