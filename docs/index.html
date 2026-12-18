@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SkyDrive Agent · live race: traditional loop vs concurrent pipeline</title>
+<meta name="claude:search" content="Interactive side-by-side race between two simulated computer-use agents with the same model: a sequential screenshot loop and a concurrent pipeline. Type commands, toggle a moving UI, spawn alerts and adjust model latency sliders to compare click latency, accuracy and model-call cost. Includes benchmark findings tables.">
 <meta name="description" content="Give the same instruction to two computer-use agents with the same model. One waits its turn, the other runs observe, listen, infer and execute concurrently.">
 <style>
 :root{--bg:#f6f7f9;--ink:#191c21;--mute:#6b7280;--card:#fff;--line:#e3e6eb;--green:#1f9d57;--red:#d23c32;--amber:#c88a14;--blue:#2b6cb0}
@@ -495,9 +496,10 @@ function sayText(txt){
 
 /* real microphone through the browser's own streaming STT */
 let rec = null, micOn = false, micCommit = null;
+function note(msg){ document.getElementById("speech").innerHTML = '<span class="bad">' + msg + '</span>'; }
 function toggleMic(btn){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR){ alert("This browser has no speech recognition. Use Chrome or Edge, or type a command."); return; }
+  if (!SR){ note("This browser has no speech recognition. Use Chrome or Edge, or type a command."); return; }
   if (micOn){ rec && rec.stop(); return; }
   rec = new SR(); rec.interimResults = true; rec.continuous = false; rec.lang = "en-US";
   let started = false, lastTxt = "";
@@ -511,8 +513,8 @@ function toggleMic(btn){
     if (final){ panels.forEach(p => p.speechEnded(currentCmd, lastSpeechEnd)); emitSpeech("final", txt); }
   };
   rec.onend = () => { micOn = false; btn.classList.remove("on"); btn.textContent = "🎙 Use microphone"; };
-  rec.onerror = e => { micOn = false; btn.classList.remove("on"); btn.textContent = "🎙 Use microphone"; if (e.error !== "no-speech" && e.error !== "aborted") alert("Microphone: " + e.error); };
-  rec.start();
+  rec.onerror = e => { micOn = false; btn.classList.remove("on"); btn.textContent = "🎙 Use microphone"; if (e.error === "not-allowed" || e.error === "service-not-allowed") note("Microphone is blocked here. Allow it in the browser, or open the GitHub Pages version in Chrome. Typing works everywhere."); else if (e.error !== "no-speech" && e.error !== "aborted") note("Microphone: " + e.error); };
+  try { rec.start(); } catch(err){ note("Microphone is not available here. Typing works everywhere."); }
 }
 
 /* ====================================================================== panels (UI per agent) */
