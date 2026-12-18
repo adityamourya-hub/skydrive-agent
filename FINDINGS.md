@@ -95,6 +95,47 @@ I ran the full pipeline over a real WebRTC connection (aiortc): screen as a VP8 
 
 3,400 of 3,400 frames arrived with readable stamps. End-to-end over WebRTC: **317 ms** (static), **330 ms** (moving, 9/12), **302 ms** (correction, 12/12). Identical to running in-process. This is loopback, so a real deployment adds its network round trip on top. The encode, decode and jitter-buffer cost itself is negligible. I raised the VP8 bitrate floor to 1 Mbit/s, because screen text at webcam bitrates turns to mush and breaks re-grounding.
 
+## 6. Brakes: stop, confirm, and not watching yourself
+
+A fast agent is only safe if it can be stopped just as fast. I added three safety features. All three are measured in `bench.py --suite safety / stopflight / overlay`.
+
+**Stop.** `agent.stop()`, the Stop button, Esc, or just saying "stop". It cancels the model call in flight, empties the action queue, voids any open confirmation, and refuses to act until a new command arrives.
+
+| When you hit Stop | Textbook loop | Pipeline |
+|---|---|---|
+| While a model call is running (8 trials) | busy for another **724 ms** (max 1.7 s), **266 tokens** billed after Stop | idle in **1 ms**, **0 tokens** |
+| As the first of three clicks lands (6 trials) | the other 2 clicks had already fired: **12 unwanted clicks** | **0** unwanted clicks |
+| Right after giving a command (6 trials) | 0 unwanted clicks | 0 unwanted clicks |
+
+The textbook loop can't abort the request it's blocked on. Even with a fair stop (it throws the answer away and drops the sentence you were in the middle of), it pays for the full response. It also fires all of a multi-step answer in one go, so there's nothing left to stop. The pipeline has one cancellable stream and a queue of individual actions, so stopping is just cancel-and-clear.
+
+**Confirmation before destructive actions.** Targets passed in `confirm_targets` make the agent ask first, both on its overlay and by voice. The asymmetry is deliberate: "no" cancels on the first partial word, but "yes" counts only after you pause. That way "yes… no wait" can't slip through.
+
+| What you do | Clicked the destructive target |
+|---|---:|
+| say "yes" | 6/6, 251 ms after you stop talking |
+| say "no" | 0/6 |
+| say "yes… no wait" | 0/4 |
+| say nothing (timeout) | 0/4 |
+| ask for a non-destructive target | not asked; clicked in 294 ms |
+
+**Not watching its own overlay.** A voice agent usually shows a floating status panel with a live mic waveform. If that panel is in the frames the agent captures, the change detector sees the waveform moving and keeps waking the model.
+
+| Setup (standing "dismiss alerts", static screen) | Idle calls/min | Alert reaction p50 |
+|---|---:|---:|
+| No overlay (reference) | 3 | 396 ms |
+| Overlay on screen, captured naively | **30** | **1,145 ms** |
+| Overlay masked out of the change gate | 3 | 395 ms |
+| Overlay hidden from capture by the OS | 3 | 395 ms |
+
+It burns 10× the calls, and it reacts 3× slower to the real alert because the model is busy looking at its own spinner. The proper fix is OS-level capture exclusion (`NSWindow.sharingType = .none` on macOS, `SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE)` on Windows), which the simulated desktop models. Where that isn't available, masking the overlay's rectangle in the change gate is just as good for cost.
+
+*Credit:* the ideas for an instant physical stop, a local confirm gate and keeping the agent's HUD out of capture come from [DeskDive](https://github.com/lymvista/DeskDive). The implementation here is my own.
+
+## 7. Where the target word sits in the sentence matters
+
+Speculation can only start once the word that names the target has been heard. "Open the logs for me" clicks in **244 ms** because the model starts while "for me" is still being said. "Open the logs" takes **~600 ms**, because the target is the last word, so there's nothing left to hide the inference behind. The pipeline still wins (the textbook loop takes 2.5–3 s either way), but the speedup depends on how people phrase things. That's an argument for keeping the model warm on *partial* intent ("open the…") and not just complete targets.
+
 ## Bugs I hit along the way (and what they taught me)
 
 - **The re-grounder clicked the wrong button.** My first button graphics all had a big dark label box in the middle, so they looked alike to template matching (cross-similarity up to 0.84). I made each control visually distinct and raised the match threshold to 0.8. I also added a second, tighter patch for when the first one includes part of an overlapping control. Lesson: late binding is only as good as the target's visual uniqueness. Real UIs with identical "OK" buttons need an accessibility-tree ID as well as pixels.
@@ -113,6 +154,7 @@ The screen, speech recogniser and model are simulated (`skydrive/config.py` has 
 ## If I had another week
 
 1. Run `live.py` against two or three real models and compare simulated vs measured TTFT.
+1. Try a two-tier model split: a tiny fast "decision" model for yes/no judgments (is that an alert? is the target still there?) and the big model only for planning. [freefall](https://github.com/walidboulanouar/freefall) takes this approach.
 2. Extend speculation instead of restarting it. "Click A then B" currently re-runs inference when "B" arrives. Keeping the A-part would make multi-step commands as cheap as single ones (right now they cost 36% more).
 3. Make the commit window adaptive to the speaker, and mark actions as reversible or not.
 4. Ground on accessibility-tree element IDs and use pixels only as the fallback.

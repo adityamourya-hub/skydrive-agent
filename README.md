@@ -20,6 +20,8 @@ This is my answer to the SkyDrive challenge. Build an agent that sees, listens a
 | Alert pops up → dismissed | 2,241 ms | **398 ms** |
 | Cost of staying aware on an idle screen | 54 calls/min | **3 calls/min** |
 | Same pipeline over real WebRTC | – | 317 ms (transport adds ~5 ms) |
+| Stop pressed while the model is mid-call | busy 724 ms more, 266 tokens wasted | **idle in 1 ms, 0 tokens** |
+| Destructive action, user says "no" / "yes… no wait" | – | **0 / 10 clicked** (asks first) |
 
 Full numbers and what I learned building it are in **[FINDINGS.md](FINDINGS.md)**.
 
@@ -54,6 +56,8 @@ flowchart LR
 
 **3. I change my mind mid-sentence.** Every streaming-STT partial is parsed locally. When the *meaning* changes ("red" → "no, the…" → "green"), the intent gets a new epoch number. A new epoch cancels the model call that's in flight and voids any queued action from the old one. The model starts working while I'm still talking. It is only allowed to *act* after a 250 ms pause. Without that pause rule, it clicked the wrong button 12 times out of 12.
 
+**Brakes, as well as speed.** Stop (button, Esc, or saying "stop") cancels the model call and the action queue in about 1 ms. Destructive targets need a spoken or clicked "yes". The agent's own status overlay is kept out of what it captures, because otherwise it reacts to its own spinner and burns 10× the calls. See [FINDINGS §6](FINDINGS.md#6-brakes-stop-confirm-and-not-watching-yourself).
+
 **4. Staying aware without burning money.** No change on screen and nobody talking means no model calls. A standing order like "dismiss any alert" only wakes the model when the pixels meaningfully change. On animated screens, where pixels change constantly, an adaptive backoff stops it from calling the model 200 times a minute.
 
 And from the "you could use" list:
@@ -76,6 +80,8 @@ python bench.py --suite waterfall       # one optimisation at a time (~5 min)
 python bench.py --suite scenarios       # moving UI, corrections, multi-step (~6 min)
 python bench.py --suite watch           # standing instructions, static + animated screens (~5 min)
 python bench.py --suite webrtc          # full pipeline over a real WebRTC link (~3 min)
+python bench.py --suite safety          # stop, confirmation, overlay (~6 min)
+python bench.py --suite stopflight      # stop while a model call is running (~1 min)
 python bench.py --report                # -> results/summary.md + results/waterfall.png
 ```
 
