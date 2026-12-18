@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SkyDrive: speak, it clicks</title>
+<title>SkyDrive: two agents, one model</title>
 <meta name="claude:search" content="Live side-by-side race between two simulated computer-use agents driving an ops console with the same model: a sequential screenshot loop and a concurrent observe, listen, infer and execute pipeline. Type or speak commands, stop the agent, confirm destructive actions, move the UI, spawn alerts and watch four-loop traces, latency and model-call cost. Dark technical dashboard with benchmark findings.">
 <meta name="description" content="A computer-use agent that sees, listens and acts concurrently. Same model as the textbook loop, about 8x faster. Try it live.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,16 +27,9 @@ code{font-family:var(--mono);font-size:.9em;background:var(--raise);padding:1px 
 .brand{display:flex;align-items:center;gap:10px;font:800 20px "Inter Tight",sans-serif;letter-spacing:-.01em;text-decoration:none}
 .top nav{display:flex;gap:18px;font-size:14px}
 .top nav a{text-decoration:none;color:var(--mute)}.top nav a:hover{color:var(--ink)}
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;padding:18px 0 22px}
-.hero h1{font:800 clamp(40px,6.2vw,78px)/1 "Inter Tight",sans-serif;letter-spacing:-.035em;margin:0}
-.hero h1 b{color:var(--acc)}
-.hero p{color:var(--mute);font-size:17px;max-width:56ch;margin:14px 0 0}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.kpi b{display:block;font:600 26px/1.1 var(--mono);letter-spacing:-.02em}
-.kpi span{font-size:13px;color:var(--mute)}
-.kpi.good b{color:var(--ok)}
-@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.hero{padding:10px 0 22px}
+.hero h1{font:800 clamp(32px,4.6vw,52px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.025em;margin:0;max-width:20ch}
+.hero p{color:var(--mute);font-size:17px;max-width:62ch;margin:12px 0 0}
 </style>
 <div class="wrap">
   <header class="top">
@@ -44,18 +37,11 @@ code{font-family:var(--mono);font-size:.9em;background:var(--raise);padding:1px 
       <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="#ff6b3d" stroke-width="2"/><path d="M10 7l10 7-4.6 1.2 2.7 5-2 1-2.7-5L10 20z" fill="#f1eee7"/></svg>
       SkyDrive
     </a>
-    <nav><a href="#findings">Findings</a><a href="#how">How it works</a><a href="https://github.com/adityamourya-hub/skydrive-agent">GitHub</a></nav>
+    <nav><a href="#findings">What I measured</a><a href="https://github.com/adityamourya-hub/skydrive-agent">GitHub</a></nav>
   </header>
   <section class="hero">
-    <div>
-      <h1>Speak.<br>It clicks<b>.</b></h1>
-      <p>A computer-use agent that watches, listens, thinks and acts <i>at the same time</i>. Below, it races the textbook screenshot → model → act loop. Same model, same screen, same words from you.</p>
-    </div>
-    <div class="kpis">
-      <div class="kpi good"><b>317 ms</b><span>voice → correct click</span></div>
-      <div class="kpi"><b>2,530 ms</b><span>textbook loop, same model</span></div>
-      <div class="kpi good"><b>3/min</b><span>model calls while idle (vs 54)</span></div>
-    </div>
+    <h1>Two agents, one model. Who clicks first?</h1>
+    <p>Type or say a command. Both agents control the same app with the same model. The one on the left waits its turn: screenshot, ask, act. The one on the right listens, looks and thinks at the same time, so it's usually done before the other has even started.</p>
   </section>
 </div>
 
@@ -87,7 +73,7 @@ code{font-family:var(--mono);font-size:.9em;background:var(--raise);padding:1px 
   <div class="wrap">
     <div class="bar">
       <div class="state"><i class="dot" id="dot"></i><span id="stateTxt">Idle</span></div>
-      <input id="cmd" type="text" placeholder="Tell it what to do: open the logs for me · restart, no wait, scale up the service" autocomplete="off" aria-label="Command">
+      <input id="cmd" type="text" placeholder="e.g. open the logs for me" autocomplete="off" aria-label="Command">
       <button class="btn mic" id="mic" title="Your browser's speech recognition (Chrome / Edge)">Mic</button>
       <button class="btn go" id="go">Run</button>
       <button class="btn stop" id="stop" title="Emergency stop (Esc)">Stop</button>
@@ -95,15 +81,12 @@ code{font-family:var(--mono);font-size:.9em;background:var(--raise);padding:1px 
     <div class="row2">
       <div class="chips" id="chips"><button class="chip" id="script" style="border-color:var(--acc);color:var(--ink)">▶ 20-second tour</button></div>
       <div class="toggles">
-        <label><input type="checkbox" id="moving"> UI moves while it thinks</label>
-        <label><input type="checkbox" id="standing" checked> Standing order: dismiss alerts</label>
-        <label><input type="checkbox" id="autoalert"> Random alerts</label>
-        <label><input type="checkbox" id="confirmOn" checked> Ask before Rollback</label>
-        <label><input type="checkbox" id="hudOn" checked> Agent overlay</label>
-        <label><input type="checkbox" id="hudHidden" checked> Hide overlay from capture</label>
+        <label><input type="checkbox" id="moving"> Make the buttons move</label>
+        <label><input type="checkbox" id="autoalert"> Pop up alerts</label>
+        <label title="Normally the agent's status bubble is hidden from its own screenshots"><input type="checkbox" id="selfSee"> Let it see its own status bubble</label>
       </div>
     </div>
-    <div class="said" id="said">Words stream in one at a time, like real speech-to-text. The pipeline starts thinking before you finish, and it clicks only after a 250 ms pause.</div>
+    <div class="said" id="said">Your words arrive one at a time, like live captions. Esc or Stop halts both agents.</div>
   </div>
 </div>
 
@@ -126,38 +109,41 @@ code{font-family:var(--mono);font-size:.9em;background:var(--raise);padding:1px 
 .ask.show{display:flex}
 .ask .btn{min-height:36px;padding:6px 14px}
 .trace{width:100%;height:auto;display:block;margin-top:10px;border-radius:8px;background:#13161b;border:1px solid var(--line)}
-.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
 .stat{background:var(--raise);border-radius:8px;padding:7px 8px}
 .stat b{display:block;font:600 16px var(--mono)}
 .stat span{font-size:11.5px;color:var(--mute);line-height:1.25;display:block}
-@media(max-width:600px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .log{list-style:none;margin:8px 0 0;padding:0;font:12.5px/1.5 var(--mono);color:#c9c6bf;max-height:96px;overflow:auto}
 .log li{padding:2px 0;border-top:1px dashed var(--line)}
 .log .ok{color:var(--ok)}.log .bad{color:var(--bad)}.log .amb{color:var(--amb)}
+.legend{color:var(--mute);font-size:13.5px;margin:10px 0 0}.legend i{font-style:normal;font-weight:600}
 </style>
 <main class="wrap">
-  <div class="banner" id="banner">Give both agents an instruction above, or press "20-second tour".</div>
+  <div class="banner" id="banner">Pick a command above, or press "20-second tour" and just watch.</div>
   <div class="race">
     <section class="pane" id="pA"></section>
     <section class="pane" id="pB"></section>
   </div>
+  <p class="legend">Reading the strips under each screen: <i style="color:#ff6b3d">orange ticks</i> are screenshots the model actually looked at, grey ticks are ones it skipped, <i style="color:#f5b041">amber bars</i> are model calls (<i style="color:#ff5a52">red</i> means cancelled because you changed your mind), <i style="color:#3ecf8e">green dots</i> are clicks.</p>
 
 <style>
-.knobs{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.knobs-wrap{margin-top:16px}.knobs-wrap summary{cursor:pointer;color:var(--mute);font-size:14px;padding:8px 0;min-height:44px;display:flex;align-items:center}
+.knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .knobs h3{grid-column:1/-1;margin:0;font:600 15px Inter,sans-serif}
 .knobs label{font-size:13px;color:#c9c6bf;display:flex;flex-direction:column;gap:4px}
 .knobs b{font-family:var(--mono);color:var(--ink)}
 .knobs input{accent-color:var(--acc);height:28px}
 .knobs p{grid-column:1/-1;margin:0;font-size:13px;color:var(--mute)}
 </style>
+  <details class="knobs-wrap"><summary>Change the model's speed</summary>
   <div class="knobs">
-    <h3>The model and network, identical for both agents</h3>
     <label>Network round trip <b id="vRtt"></b><input type="range" id="rtt" min="10" max="250" step="5" value="50"></label>
     <label>Screenshot upload (textbook loop) <b id="vUp"></b><input type="range" id="up" min="20" max="800" step="10" value="240"></label>
     <label>Decode speed <b id="vTps"></b><input type="range" id="tps" min="30" max="300" step="10" value="100"></label>
     <label>Prefill speed <b id="vPre"></b><input type="range" id="pre" min="1000" max="20000" step="500" value="6000"></label>
-    <p>Make the model faster or slower and watch the gap. Most of it is architecture, not model.</p>
-  </div>
+    <p>Both agents always get the same model. Make it faster or slower and the gap mostly stays: it comes from how they're built, not from the model.</p>
+  </div></details>
 
 <style>
 .sec{margin-top:56px}
@@ -180,56 +166,30 @@ th{font-weight:600;color:var(--mute);font-size:13px}
 td.n,th.n{text-align:right;font-family:var(--mono)}
 td b{color:var(--ok)}
 .scroll{overflow-x:auto}
-.note{color:var(--mute);font-size:13.5px;margin-top:10px}
+.note{color:var(--mute);font-size:13.5px;margin-top:16px;max-width:72ch}
 footer{margin:60px 0 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
 </style>
-  <section class="sec" id="how">
-    <h2>Four hard problems, four answers</h2>
-    <p>The brief warned not to underestimate these. Each one is a mechanism you can watch working in the race above.</p>
-    <div class="cards">
-      <div class="card"><span class="num">~95% dropped</span><h3>30 FPS screen, 2 FPS model</h3><p>Frames land in a single slot that keeps only the newest. Nothing queues, so the model always sees the screen as it is now. In the trace, dim ticks are frames thrown away on purpose. Orange ticks are the ones the model actually looked at.</p></div>
-      <div class="card"><span class="num">1/12 → 9/12</span><h3>The UI moves mid-generation</h3><p>Each click carries the frame the model saw. Just before clicking, the executor re-finds the target in the newest frame. Gone or covered? Drop it and look again. Tick "UI moves" to watch the textbook loop click empty space.</p></div>
-      <div class="card"><span class="num">0 wrong clicks</span><h3>You change your mind mid-sentence</h3><p>Every change of meaning gets a new epoch. That cancels the model call in flight (red bars in the trace) and voids queued actions. It thinks on partial speech but acts only after you pause. Try "restart, no wait, scale up the service".</p></div>
-      <div class="card"><span class="num">3 vs 54 calls/min</span><h3>Aware without burning credits</h3><p>A static screen and silence cost nothing. A standing order wakes the model only on real change, with an adaptive backoff for screens that never stop animating.</p></div>
-    </div>
-  </section>
 
-  <section class="sec">
-    <h2>Built to be stopped</h2>
-    <p>An agent that clicks fast needs brakes that work just as fast. All three are in the Python agent and on this page.</p>
-    <div class="cards">
-      <div class="card"><span class="num">idle in 1 ms</span><h3>Stop means stop</h3><p>Stop (or Esc, or saying "stop") cancels the model call in flight, empties the action queue and refuses to act until you give a new command. The textbook loop is blocked on its request and can't abort it, so it pays for an answer it will throw away.</p></div>
-      <div class="card"><span class="num">0 / 10 slipped through</span><h3>Destructive actions need a yes</h3><p>Rollback is marked destructive, so both agents ask before clicking it. "No" cancels at once. "Yes" counts only after you pause, so "yes… no wait" stays safe. Silence times out as a no.</p></div>
-      <div class="card"><span class="num">30 → 3 calls/min</span><h3>It doesn't watch its own overlay</h3><p>The agent's live status overlay sits on your screen but is hidden from capture, like the macOS and Windows window-exclusion APIs. Untick "Hide overlay from capture" and watch the call count: it starts reacting to its own spinner.</p></div>
-    </div>
-  </section>
 
   <section class="sec" id="findings">
-    <h2>Where the 2.2 seconds went</h2>
-    <p>Python benchmark, same simulated model for every row, one optimisation switched on at a time (median of 12 trials).</p>
+    <h2>What I measured</h2>
+    <p>From the Python benchmark in the repo: same model for every row, 12 runs each, median. Each bar adds one change.</p>
     <div class="bars" id="wf"></div>
-    <p class="note">Concurrency on its own buys almost nothing. What it enables does: not waiting for the end of your sentence (−867 ms), and not making the model narrate its reasoning (−711 ms). Warm connections, prompt caching and pre-streamed frames add up to ~600 ms.</p>
+    <p class="note">The surprise: running things in parallel saves almost nothing by itself. The big wins were starting before you finish talking, and not letting the model explain itself before every click.</p>
     <div class="scroll" style="margin-top:22px"><table>
-      <tr><th>Scenario</th><th class="n">Textbook loop</th><th class="n">SkyDrive</th></tr>
-      <tr><td>Voice command → correct click</td><td class="n">2,530 ms</td><td class="n"><b>317 ms</b></td></tr>
-      <tr><td>"click red… no, the green one"</td><td class="n">2,558 ms</td><td class="n"><b>301 ms</b> · 0 wrong</td></tr>
-      <tr><td>Three steps: time to last click</td><td class="n">3,829 ms</td><td class="n"><b>791 ms</b></td></tr>
-      <tr><td>Target moving during generation</td><td class="n">0 / 12 hits</td><td class="n"><b>9 / 12</b></td></tr>
-      <tr><td>Alert appears → dismissed</td><td class="n">2,241 ms</td><td class="n"><b>398 ms</b></td></tr>
-      <tr><td>Idle awareness</td><td class="n">54 calls/min · $3.10/h</td><td class="n"><b>3 calls/min · $0.09/h</b></td></tr>
-      <tr><td>Whole pipeline over real WebRTC</td><td class="n">–</td><td class="n">317 ms · +5 ms transport</td></tr>
-      <tr><td>Stop pressed while the model is mid-call</td><td class="n">busy 724 ms more · 266 tokens wasted</td><td class="n"><b>idle in 1 ms</b> · 0 tokens</td></tr>
-      <tr><td>Stop as the first of three clicks lands</td><td class="n">2 more clicks fire anyway</td><td class="n"><b>0 more clicks</b></td></tr>
-      <tr><td>Destructive action, you say "no" or "yes… no wait"</td><td class="n">–</td><td class="n"><b>0 / 10 clicked</b> · "yes" → 251 ms</td></tr>
-      <tr><td>Own overlay captured vs hidden from capture</td><td class="n">30 calls/min · 1,145 ms</td><td class="n"><b>3 calls/min · 395 ms</b></td></tr>
+      <tr><th></th><th class="n">Waits its turn</th><th class="n">Works while you talk</th></tr>
+      <tr><td>You stop talking → right button clicked</td><td class="n">2,530 ms</td><td class="n"><b>317 ms</b></td></tr>
+      <tr><td>"Click red… no, the green one"</td><td class="n">2,558 ms</td><td class="n"><b>301 ms</b>, never the wrong one</td></tr>
+      <tr><td>Button moving while it decides</td><td class="n">0 / 12 hits</td><td class="n"><b>9 / 12</b></td></tr>
+      <tr><td>Alert pops up → dismissed</td><td class="n">2,241 ms</td><td class="n"><b>398 ms</b></td></tr>
+      <tr><td>Watching an idle screen</td><td class="n">54 calls/min</td><td class="n"><b>3 calls/min</b></td></tr>
+      <tr><td>You press Stop while it's thinking</td><td class="n">keeps going 724 ms</td><td class="n"><b>stops in 1 ms</b></td></tr>
+      <tr><td>Rollback when you say "no" or "yes… no wait"</td><td class="n">–</td><td class="n"><b>never clicked</b> (0 / 10)</td></tr>
+
     </table></div>
-    <p class="note">Full numbers, the bugs I hit and what's still unsolved: <a href="https://github.com/adityamourya-hub/skydrive-agent/blob/main/FINDINGS.md">FINDINGS.md</a>.</p>
+    <p class="note">The app, the voice timing and the model are simulated, so both agents face exactly the same conditions. The agent logic is the real code. The full write-up, including what didn't work, is in <a href="https://github.com/adityamourya-hub/skydrive-agent/blob/main/FINDINGS.md">FINDINGS.md</a>.</p>
   </section>
 
-  <section class="sec">
-    <h2>What's real on this page</h2>
-    <p>This page is a JavaScript port of the Python agents. Concurrency, back-pressure, cancellation, epochs, the commit gate, re-grounding, stop, confirmation and cost accounting are real code running on your clock. The ops console, speech timing and model are simulated, with model latency taken from the sliders. The simulated model sees only the frame it was handed, so its coordinates go stale like a real model's. Microphone mode uses your browser's own streaming speech recognition. The repo also has real WebRTC transport, pixel template-matching for re-grounding, and <code>live.py</code> for a real screen and a real model.</p>
-  </section>
   <footer>Built by <a href="https://github.com/adityamourya-hub">Aditya Mourya</a> · <a href="https://github.com/adityamourya-hub/skydrive-agent">source and benchmarks</a></footer>
 </main>
 
@@ -638,7 +598,7 @@ class Panel {
     this.kind = kind; this.desk = new Desktop(7);
     root.innerHTML = `<div class="ph"><div><h2>${title}</h2><small>${tag}</small></div><div class="lat" data-r="lat">–<small>waiting for a command</small></div></div>
       <div class="screen"><canvas width="${W}" height="${H}" aria-label="${title} screen"></canvas>
-      <div class="ask" data-r="ask"><span>Rollback is destructive. Go ahead?</span><button class="btn go" data-r="yes">Yes</button><button class="btn" data-r="no">No</button></div></div>
+      <div class="ask" data-r="ask"><span>Roll back production?</span><button class="btn go" data-r="yes">Yes</button><button class="btn" data-r="no">No</button></div></div>
       <canvas class="trace" width="${W}" height="112" aria-label="${title} loop trace"></canvas>
       <div class="stats" data-r="stats"></div><ul class="log" data-r="log"></ul>`;
     const q = k => root.querySelector(`[data-r="${k}"]`);
@@ -647,7 +607,7 @@ class Panel {
     this.agent = kind === "seq" ? new SequentialAgent(this.desk) : new PipelinedAgent(this.desk);
     this.desk.subs.push(fr => this.agent.onFrame(fr)); listeners.push(ev => this.agent.onSpeech(ev));
     this.desk.onClick = (hit, t) => this.clicked(hit, t);
-    this.agent.askUI = p => { this.ask.classList.toggle("show", !!p); if (p) this.log("amb", "asking: Rollback is destructive. Go ahead?"); };
+    this.agent.askUI = p => { this.ask.classList.toggle("show", !!p); if (p) this.log("amb", "asked before rolling back"); };
     this.agent.onAnswer = ok => { if (ok || !this.c || this.res) return; this.log("amb", "answer was no: not clicking"); this.res = {ok: false, cancel: true}; this.setLat("–", "cancelled: you said no", ""); judge(); };
     q("yes").onclick = () => { this.askRef = now(); this.agent.confirm(true); };
     q("no").onclick = () => this.agent.confirm(false);
@@ -681,8 +641,7 @@ class Panel {
     }
     a.trim(); this.trace(t);
     const pipe = this.kind === "pipe", st = a.st || {};
-    const cells = [[m.calls, "model calls"], ["$" + m.cost().toFixed(4), "spent"], [pipe ? a.dropped : 0, "frames dropped on purpose"],
-      [m.cancelled, "streams cancelled"], [pipe ? st.stale + st.stopDrops : "–", "stale actions voided"], [pipe ? st.reaimed : "–", "clicks re-aimed"]];
+    const cells = [[m.calls, "model calls"], ["$" + m.cost().toFixed(3), "spent"], [pipe ? a.dropped : 0, "screenshots skipped"], [m.cancelled, "calls cancelled"]];
     const html = cells.map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
     if (html !== this.lastStats) { this.lastStats = html; this.statsEl.innerHTML = html; }
   }
@@ -703,19 +662,19 @@ class Panel {
 /* ================================================================== race verdict */
 function judge() {
   const [A, B] = panels.map(p => p.res);
-  if (!A || !B) { if (B && B.ok && !A) $("banner").textContent = "SkyDrive is done. The textbook loop is still working…"; return; }
+  if (!A || !B) { if (B && B.ok && !A) $("banner").textContent = "The right one is done. The left one is still working…"; return; }
   if (A.cancel || B.cancel) { if (A.cancel && B.cancel) $("banner").textContent = "You said no, so neither agent clicked Rollback."; return; }
-  if (A.ok && B.ok && A.ms < 60 && B.ms < 60) { $("banner").textContent = "Both clicked the moment you confirmed: the work was already done while they waited for you."; return; }
-  if (A.ok && B.ok && A.ms > 0 && B.ms > 0) $("banner").innerHTML = `SkyDrive finished <b>${((A.ms - B.ms) / 1000).toFixed(2)} s</b> earlier: <b>${(B.ms / 1000).toFixed(2)} s</b> vs <b>${(A.ms / 1000).toFixed(2)} s</b> <span class="x">${(A.ms / B.ms).toFixed(1)}×</span>`;
-  else if (B.ok && !A.ok) $("banner").innerHTML = `SkyDrive got it right. The textbook loop clicked <b>${esc(A.what)}</b>: its coordinates were stale by the time it acted.`;
-  else if (!B.ok && A.ok) $("banner").innerHTML = `This time the textbook loop won. SkyDrive clicked <b>${esc(B.what)}</b>.`;
+  if (A.ok && B.ok && A.ms < 60 && B.ms < 60) { $("banner").textContent = "Both clicked as soon as you said yes."; return; }
+  if (A.ok && B.ok && A.ms > 0 && B.ms > 0) $("banner").innerHTML = `<span class="x">${(A.ms / B.ms).toFixed(1)}× faster</span> &nbsp;${(B.ms / 1000).toFixed(2)} s vs ${(A.ms / 1000).toFixed(2)} s`;
+  else if (B.ok && !A.ok) $("banner").innerHTML = `The left one clicked <b>${esc(A.what)}</b>. The button had moved by the time it acted.`;
+  else if (!B.ok && A.ok) $("banner").innerHTML = `This time the right one missed: it clicked <b>${esc(B.what)}</b>.`;
   else if (A.ok && B.ok) $("banner").textContent = "Both got it right.";
   else $("banner").textContent = "Both missed this one.";
 }
 
 /* ================================================================== wiring */
-const panels = [new Panel($("pA"), "Textbook loop", "screenshot → upload → model thinks out loud → act", "seq"),
-                new Panel($("pB"), "SkyDrive pipeline", "observe · listen · infer · execute, all at once", "pipe")];
+const panels = [new Panel($("pA"), "Waits its turn", "screenshot, then ask the model, then act", "seq"),
+                new Panel($("pB"), "Works while you talk", "watching, listening and thinking at once", "pipe")];
 setInterval(() => { panels.forEach(p => p.desk.step()); panels.forEach(p => p.desk.tick()); }, 1000 / 30);
 function status() {
   const a = panels[1].agent, t = now(); let c = "", s = "Idle";
@@ -731,21 +690,18 @@ $("go").onclick = () => say($("cmd").value);
 $("cmd").addEventListener("keydown", e => { if (e.key === "Enter") say($("cmd").value); });
 $("mic").onclick = mic;
 const stopAll = () => { panels.forEach(p => { p.agent.stop(); p.log("bad", "STOP pressed"); });
-  $("banner").textContent = "Stopped. SkyDrive cancelled its model call at once. The textbook loop is blocked on its request, so it pays for the answer and throws it away. Give a new command to carry on."; };
+  $("banner").textContent = "Stopped. The right one dropped everything at once. The left one can't cancel a request it's waiting on, so it finishes paying for an answer it then ignores."; };
 $("stop").onclick = stopAll;
 addEventListener("keydown", e => { if (e.key === "Escape") stopAll(); });
 $("moving").onchange = e => panels.forEach(p => p.desk.setMoving(e.target.checked));
-$("standing").onchange = e => panels.forEach(p => p.agent.standing = e.target.checked);
-$("confirmOn").onchange = e => settings.confirm = e.target.checked;
-$("hudOn").onchange = e => settings.hud = e.target.checked;
-$("hudHidden").onchange = e => settings.hudHidden = e.target.checked;
+$("selfSee").onchange = e => settings.hudHidden = !e.target.checked;
 let autoT = null;
 $("autoalert").onchange = e => { clearTimeout(autoT); if (e.target.checked) { const f = () => { panels.forEach(p => p.desk.spawnPopup()); autoT = setTimeout(f, 3000 + Math.random() * 3000); }; autoT = setTimeout(f, 1200); } };
 [["rtt", "rtt", "vRtt", v => v + " ms"], ["up", "upload", "vUp", v => v + " ms"], ["tps", "tps", "vTps", v => v + " tok/s"], ["pre", "prefill", "vPre", v => v + " tok/s"]]
   .forEach(([id, k, lab, f]) => { const el = $(id), u = () => { P[k] = +el.value; $(lab).textContent = f(+el.value); }; el.addEventListener("input", u); u(); });
 $("script").onclick = () => {
   const set = (id, v) => { $(id).checked = v; $(id).dispatchEvent(new Event("change")); };
-  set("moving", false); set("standing", true); set("confirmOn", true); panels.forEach(p => p.desk.reshuffle());
+  set("moving", false); panels.forEach(p => p.desk.reshuffle());
   const at = (ms, f) => setTimeout(f, ms), cmd = s => { $("cmd").value = s; say(s); };
   at(200, () => cmd("open the logs for me"));
   at(4500, () => cmd("restart, no wait, scale up the service"));
@@ -754,7 +710,7 @@ $("script").onclick = () => {
   at(12500, () => cmd("deploy it now"));
   at(17000, () => set("moving", false));
 };
-const WF = [["Textbook loop", 2530], ["+ four concurrent loops", 2497], ["+ warm connection", 2353], ["+ prompt caching", 2134], ["+ frames pre-streamed", 1899], ["+ actions only, no narration", 1188], ["+ execute as commands stream", 1184], ["+ think on partial speech", 317]];
+const WF = [["Waits its turn (start)", 2530], ["+ run in parallel", 2497], ["+ keep the connection open", 2353], ["+ cache the fixed prompt", 2134], ["+ send screenshots ahead of time", 1899], ["+ no explaining, just act", 1188], ["+ start while you're still talking", 317]];
 $("wf").innerHTML = WF.map(([n, v], i) => `<div class="brow"><span>${n}</span><div class="btrack"><div class="bfill ${i ? "" : "base"}" style="width:${(v / 2530 * 100).toFixed(1)}%">${v.toLocaleString()} ms</div></div></div>`).join("");
 window.__sky = {panels, say, P, settings, stopAll};
 }
