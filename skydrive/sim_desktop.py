@@ -12,7 +12,7 @@ from dataclasses import dataclass
 import cv2
 import numpy as np
 
-from .core import COLORS, Frame, now
+from .core import COLORS, OVERLAY_RECT, Frame, now
 
 W, H = 640, 360
 BW, BH = 96, 40
@@ -63,8 +63,15 @@ class El:
 
 
 class Desktop:
-    def __init__(self, seed: int = 0, motion: str = "static", fps: int = 30):
+    def __init__(self, seed: int = 0, motion: str = "static", fps: int = 30,
+                 capture_excludes_overlay: bool = False):
+        """capture_excludes_overlay models the OS feature that hides a window from screen capture
+        (macOS NSWindow.sharingType = .none, Windows SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE)):
+        the user still sees the agent's HUD, but captured frames never contain it."""
         self.rng = random.Random(seed)
+        self.overlay_text: str | None = None
+        self.overlay_phase = 0
+        self.capture_excludes_overlay = capture_excludes_overlay
         self.motion, self.fps = motion, fps
         self.sprites = {c: _sprite(c, i) for i, c in enumerate(COLORS)}
         self.popup_img = _popup()
@@ -120,7 +127,13 @@ class Desktop:
             lay["popup"] = (int(p["x"] + PW - OKW / 2 - 10), int(p["y"] + PH - OKH / 2 - 10))
         return lay
 
-    def render(self) -> np.ndarray:
+    def set_overlay(self, text: str | None, phase: int = 0) -> None:
+        """Called by the agent: its on-screen HUD (click-through, always on top) - a status line plus
+        a live microphone waveform, like the floating panels real voice agents show."""
+        self.overlay_text = text
+        self.overlay_phase = phase
+
+    def render(self, include_overlay: bool = True) -> np.ndarray:
         img = self.bg.copy()
         for e in self.els.values():
             x, y = int(e.x), int(e.y)
@@ -128,6 +141,16 @@ class Desktop:
         if self.popup:
             x, y = self.popup["x"], self.popup["y"]
             img[y:y + PH, x:x + PW] = self.popup_img
+        if include_overlay and self.overlay_text:
+            ox, oy, ow, oh = OVERLAY_RECT
+            cv2.rectangle(img, (ox, oy), (ox + ow - 1, oy + oh - 1), 25, -1)
+            cv2.putText(img, self.overlay_text[:34], (ox + 8, oy + 15), cv2.FONT_HERSHEY_SIMPLEX, 0.4, 255, 1,
+                        cv2.LINE_AA)
+            ph = self.overlay_phase
+            for i in range(28):                                   # waveform bars
+                hgt = int(4 + 24 * (0.5 + 0.5 * np.sin(ph * 0.9 + i * 0.7) * np.cos(ph * 0.37 + i * 0.21)))
+                x = ox + 8 + i * 8
+                cv2.rectangle(img, (x, oy + oh - 6 - hgt), (x + 4, oy + oh - 6), 210, -1)
         return img
 
     # ---------------------------------------------------------------- actions
@@ -163,7 +186,7 @@ class Desktop:
             t = now()
             self._step(t - last)
             last = t
-            img = self.render()
+            img = self.render(include_overlay=not self.capture_excludes_overlay)   # what screen capture sees
             self.version += 1
             if self.popup and self.popup["t_visible"] is None:
                 self.popup["t_visible"] = t

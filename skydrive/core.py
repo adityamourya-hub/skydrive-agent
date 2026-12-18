@@ -32,6 +32,10 @@ def now() -> float:
 
 COLORS = ["red", "blue", "green", "yellow", "purple", "orange"]
 CORRECTIONS = {"no", "wait", "actually", "instead", "sorry"}
+YES_WORDS = {"yes", "yeah", "yep", "confirm", "confirmed", "sure", "ok", "okay", "go"}
+NO_WORDS = {"no", "nope", "cancel", "dont", "don", "abort", "stop"}
+STOP_WORDS = {"stop", "halt", "freeze"}
+OVERLAY_RECT = (640 - 250, 6, 244, 52)   # the agent's floating status panel with a live mic waveform (x, y, w, h)
 
 
 @dataclass
